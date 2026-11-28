@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Support for Unscroll: contact, subscriptions, locks and deleting your data.">
+  <meta name="description" content="Support for Unscroll (iOS and Android): contact, subscriptions, locks, NFC Brick and deleting your data.">
   <title>Unscroll — Support</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,44 +17,46 @@
     <section class="hero">
       <span class="eyebrow">Official app support</span>
       <h1>Help with Unscroll</h1>
-      <p>Questions, a lock that does not start or a subscription to manage? Start here.</p>
+      <p>Questions, a lock that does not start, NFC Brick recovery or a subscription to manage? Start here.</p>
     </section>
     <section class="grid" aria-label="Support options">
-      <div class="card"><span class="pill">Contact</span><h2>Write or call</h2><p>Include your iPhone model, your iOS version, the Unscroll version and a short description of what happened. Never send payment card details by e-mail.</p><a class="button" href="mailto:oskarpolster.business@gmail.com?subject=Unscroll%20Support">Write an e-mail</a><p>Phone: <a href="tel:+4368120654949">+43 681 20654949</a></p></div>
-      <div class="card"><span class="pill">Subscriptions</span><h2>Cancel or restore</h2><p>Apple bills Pro subscriptions. You cancel them in your Apple Account, and you can restore earlier purchases in the app.</p><a href="#cancel">Cancel a subscription →</a></div>
-      <div class="card"><span class="pill">Locks</span><h2>A lock does not start</h2><p>Check Screen Time access, turn off Low Power Mode and restart your iPhone.</p><a href="#lock">Fix a lock that does not start →</a></div>
-      <div class="card"><span class="pill">Emergency</span><h2>End a lock</h2><p>Revoking Screen Time access in iOS Settings ends any running lock.</p><a href="#emergency">How to end a lock →</a></div>
-      <div class="card"><span class="pill">Data</span><h2>Delete your data</h2><p>Unscroll keeps your data on your device. Deleting the app removes it.</p><a href="#data">Delete my data →</a></div>
+      <div class="card"><span class="pill">Contact</span><h2>Write or call</h2><p>Include your device model (iPhone or Android), OS version, the Unscroll version and a short description. Never send payment card details by e-mail.</p><a class="button" href="mailto:oskarpolster.business@gmail.com?subject=Unscroll%20Support">Write an e-mail</a><p>Phone: <a href="tel:+4368120654949">+43 681 20654949</a></p></div>
+      <div class="card"><span class="pill">Subscriptions</span><h2>Cancel or restore</h2><p>Apple or Google Play bills Pro subscriptions. Cancel in your store account, or restore purchases in Unscroll.</p><a href="#cancel">Cancel a subscription →</a></div>
+      <div class="card"><span class="pill">Locks</span><h2>A lock does not start</h2><p>Check Screen Time (iOS) or Usage Access, Accessibility &amp; Battery settings (Android).</p><a href="#lock">Fix a lock that does not start →</a></div>
+      <div class="card"><span class="pill">Emergency</span><h2>End a lock</h2><p>Emergency calls are never blocked. Learn how to end an Iron or NFC Brick lock safely.</p><a href="#emergency">How to end a lock →</a></div>
+      <div class="card"><span class="pill">Data</span><h2>Delete your data</h2><p>Unscroll keeps your data on your device. Deleting the app removes it.</p><a href="deletion.html">Delete my data →</a></div>
     </section>
     <article>
       <section>
         <h2>Subscriptions</h2>
         <h3 id="cancel">How do I cancel a subscription?</h3>
-        <p>Pro subscriptions are billed by Apple. Open <strong>Settings → Apple Account → Subscriptions</strong>, select Unscroll Pro and cancel. You can also go to <a href="https://apps.apple.com/account/subscriptions">apps.apple.com/account/subscriptions</a>. To stop renewal, cancel at least 24 hours before the end of the current period.</p>
-        <p>Deleting the app does not cancel a subscription.</p>
+        <p><strong>iOS:</strong> Open <strong>Settings → Apple Account → Subscriptions</strong>, select Unscroll Pro and cancel (<a href="https://apps.apple.com/account/subscriptions" rel="noopener noreferrer">apps.apple.com/account/subscriptions</a>).</p>
+        <p><strong>Android:</strong> Open <strong>Google Play → Payments &amp; subscriptions → Subscriptions</strong>, select Unscroll Pro and cancel (<a href="https://play.google.com/store/account/subscriptions" rel="noopener noreferrer">play.google.com/store/account/subscriptions</a>).</p>
+        <p>To stop renewal, cancel at least 24 hours before the end of the current period. Deleting the app does not cancel a subscription.</p>
         <h3 id="restore">How do I restore purchases?</h3>
-        <p>Tap <strong>Restore purchases</strong> on the paywall, or open <strong>Settings</strong> in Unscroll and tap <strong>Restore purchases</strong>. Make sure you are signed in with the Apple Account you used to buy.</p>
+        <p>Tap <strong>Restore purchases</strong> on the paywall, or open <strong>Settings</strong> in Unscroll and tap <strong>Restore purchases</strong> while signed into the Apple or Google account you used to buy.</p>
         <h3 id="refund">How do I get a refund?</h3>
-        <p>Refunds are handled by Apple. Request one at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+        <p>Refunds are handled by Apple (<a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>) or Google Play (<a href="https://support.google.com/googleplay/workflow/9813244" rel="noopener noreferrer">Google Play refund help</a>).</p>
       </section>
       <section>
         <h2>Locks</h2>
         <h3 id="lock">A lock does not start</h3>
         <ul>
-          <li>Check Screen Time access in <strong>iOS Settings → Screen Time</strong>. Without Screen Time access, Unscroll cannot block anything.</li>
-          <li>Turn off Low Power Mode. Screen Time blocks can behave unreliably while it is on.</li>
-          <li>Restart your iPhone, open Unscroll again and check your lock profile.</li>
+          <li><strong>iOS:</strong> Check Screen Time access in <strong>iOS Settings → Screen Time</strong>, turn off Low Power Mode and restart your iPhone.</li>
+          <li><strong>Android:</strong> Open <strong>Unscroll → Settings → Protection Health</strong> and ensure Usage Access, Accessibility Service and Unrestricted Battery are enabled (on Samsung/Xiaomi/OnePlus phones, disable background sleeping / enable Autostart for Unscroll).</li>
         </ul>
         <h3 id="emergency">How do I end a lock in an emergency?</h3>
-        <p>Open <strong>iOS Settings → Screen Time</strong> and revoke Screen Time access for Unscroll. This ends any running lock.</p>
-        <p>Unscroll does not unlock an Iron lock inside the app before its window ends. Phone calls and emergency services are never blocked by Unscroll.</p>
+        <p>Phone calls and emergency services (112, 911, 999, 119, 120) are never blocked by Unscroll.</p>
+        <ul>
+          <li><strong>iOS:</strong> Open <strong>iOS Settings → Screen Time</strong> and revoke Screen Time access for Unscroll.</li>
+          <li><strong>Android (Standard / Iron):</strong> Disable Unscroll in <strong>Android Settings → Accessibility</strong> (or reboot into Android <strong>Safe Mode</strong> by holding the Power button and long-pressing <em>Power off</em>, which temporarily disables all third-party accessibility services).</li>
+          <li><strong>Android (DIY NFC Brick Mode):</strong> Tap your paired NFC card/tag or enter/scan your saved <strong>Emergency QR Backup</strong> token.</li>
+        </ul>
       </section>
       <section>
         <h2>Your data</h2>
         <h3 id="data">How do I delete my data?</h3>
-        <p>Unscroll has no account and no server operated by us. Your data, including your first name, birth year, quiz answers, lock profiles, unlock history and streak, stays on your device. Deleting the app removes it. We hold no copy of it.</p>
-        <p>While an Iron profile is switched on, iOS prevents deleting apps. Switch the profile off (this takes effect after 24 hours) or revoke Screen Time access, as described above.</p>
-        <p>Deleting the app does not cancel a subscription. For how data held by RevenueCat is handled, see the <a href="privacy.html">Privacy Policy</a>.</p>
+        <p>Unscroll has no account and no server operated by us. See our <a href="deletion.html">Data Deletion</a> page for step-by-step instructions for iOS, Android and RevenueCat purchase records.</p>
       </section>
       <section>
         <h2>Still need help?</h2>
@@ -62,6 +64,6 @@
       </section>
     </article>
   </main>
-  <footer>© 2026 Unscroll · Oskar Polster<nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="imprint.html">Imprint</a></nav></footer>
+  <footer>© 2026 Unscroll · Oskar Polster<nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="deletion.html">Data Deletion</a><a href="imprint.html">Imprint</a></nav></footer>
 </body>
 </html>
