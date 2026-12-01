@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "at.oskarpolster.voyeva",
+      "sha256_cert_fingerprints": [
+        "10:93:C8:B4:6B:19:63:1D:49:73:27:90:20:F4:ED:E9:BD:DA:0D:6E:85:A5:C7:56:FD:1F:05:5C:B6:61:3B:89"
+      ]
+    }
+  }
+]
