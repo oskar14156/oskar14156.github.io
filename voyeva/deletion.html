@@ -9,7 +9,7 @@
   <a class="skip" href="#content">Zum Inhalt springen</a>
   <header><a class="brand" href="index.html">VOYEVA</a><nav aria-label="Hauptnavigation"><a href="index.html">Support</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a><a aria-current="page" href="deletion.html">Konto löschen</a><a href="imprint.html">Impressum</a></nav></header>
   <main id="content">
-    <section class="hero"><span class="eyebrow">Daten löschen</span><h1>Konto und Daten löschen</h1><p>Voyeva löscht dein Konto direkt in der App — ohne Formular, ohne E-Mail, ohne Wartezeit.</p><span class="pill">Stand / Last updated: 27. August 2026</span></section>
+    <section class="hero"><span class="eyebrow">Daten löschen</span><h1>Konto und Daten löschen</h1><p>Voyeva löscht dein Konto direkt in der App — ohne Formular, ohne E-Mail, ohne Wartezeit.</p><span class="pill">Stand / Last updated: 2. Dezember 2026</span></section>
     <article>
       <section class="language" lang="de" id="de">
         <h2>Konto in der App löschen</h2>
@@ -28,7 +28,8 @@
           <li>Deine Ausgaben und Salden in diesen Reisen.</li>
           <li>Veröffentlichte Reisen im Feed, deine Kommentare und deine Reaktionen.</li>
           <li>Follower- und Gefolgt-Beziehungen sowie offene Follower-Anfragen.</li>
-          <li>Dein Benutzername wird freigegeben, deine Live-Standort-Freigabe und dein Push-Token werden entfernt.</li>
+          <li>Deine Mitteilungen, dein Live-Standort und dein Push-Token; deine geteilten Fotos und dein Profilbild, Banner, Reise-Cover und Dokumente in unserem Dateispeicher.</li>
+          <li>Dein Benutzername ist 30 Tage gesperrt, damit sich niemand als du ausgeben kann, und danach wieder frei.</li>
           <li>Der Anmeldedatensatz bei Firebase Authentication samt E-Mail-Adresse.</li>
         </ul>
 
@@ -37,12 +38,21 @@
           <li><strong>Reisen mit mehreren Teilnehmenden</strong> bleiben für die anderen Beteiligten erhalten, sonst würde ihnen ihre eigene Reise gelöscht. Deine Beiträge darin werden von deinem Konto getrennt und anonymisiert.</li>
           <li><strong>Ausgaben in geteilten Reisen</strong> bleiben als Betrag erhalten, damit die Salden der anderen weiter stimmen — ohne Verweis auf dein Konto.</li>
           <li><strong>Missbrauchsmeldungen</strong>, die dich betreffen, bewahren wir bis zu 12 Monate auf, um wiederholte Verstöße erkennen zu können.</li>
-          <li><strong>Abrechnungsnachweise</strong> von Apple bewahren wir so lange auf, wie es das Steuerrecht vorschreibt. Sie enthalten keine Zahlungsdaten.</li>
-          <li>Automatische Backups laufen nach spätestens <strong>30 Tagen</strong> aus. Danach sind die gelöschten Daten auch dort nicht mehr vorhanden.</li>
+          <li>Ein <strong>pseudonymisierter Hashwert</strong> deiner E-Mail-Adresse bzw. Anmeldekennung mit der Zahl der genutzten Gratis-KI-Anfragen und ob ein Empfehlungscode eingelöst wurde: 24 Monate, damit Gratis-Kontingente nicht durch Neuanmeldung erneut bezogen werden.</li>
+          <li><strong>Trip-Pass-Käufe</strong> als Nachweis ohne Kontobezug, damit ein Kauf nicht doppelt eingelöst wird.</li>
+          <li><strong>Abrechnungsnachweise</strong> von Google Play bzw. Apple bewahren wir so lange auf, wie es das Steuerrecht vorschreibt. Sie enthalten keine Zahlungsdaten.</li>
+          <li>Server-Protokolle laufen nach 30 Tagen aus, Absturzberichte nach 90 Tagen. Sicherungskopien der Datenbank, in denen gelöschte Daten weiterleben, gibt es nicht.</li>
         </ul>
 
         <h2 id="abo">Dein Abo kündigen — separat!</h2>
-        <p class="notice warning">Das Löschen des Voyeva-Kontos kündigt <strong>nicht</strong> dein Voyeva-Pro-Abo. Das Abo hängt an deinem <em>App-Store-Konto</em>, nicht an deinem Voyeva-Konto. Kündige es <strong>vor</strong> der Kontolöschung.</p>
+        <p class="notice warning">Das Löschen des Voyeva-Kontos kündigt <strong>nicht</strong> dein Voyeva-Pro-Abo. Das Abo hängt an deinem <em>Google-Play- bzw. App-Store-Konto</em>, nicht an deinem Voyeva-Konto. Kündige es <strong>vor</strong> der Kontolöschung.</p>
+        <p><strong>Android:</strong></p>
+        <ol>
+          <li>Play Store öffnen → oben rechts auf dein Profilbild tippen.</li>
+          <li><strong>Zahlungen &amp; Abos</strong> → <strong>Abos</strong> → <strong>Voyeva</strong> → <strong>Abo kündigen</strong>.</li>
+        </ol>
+        <p>Rückerstattungen für Käufe über Google Play beantragst du unter <a href="https://support.google.com/googleplay/workflow/9813244" rel="noopener noreferrer">support.google.com/googleplay</a>.</p>
+        <p><strong>iPhone und iPad:</strong></p>
         <ol>
           <li>iOS-Einstellungen öffnen → oben auf deinen Namen tippen.</li>
           <li><strong>Abonnements</strong> → <strong>Voyeva</strong> → <strong>Abo kündigen</strong>.</li>
@@ -52,18 +62,21 @@
         <h2>Einzelne Dinge löschen, ohne das Konto aufzugeben</h2>
         <ul>
           <li><strong>Eine Reise:</strong> Reise öffnen → <strong>⋯ → Reise löschen</strong>.</li>
-          <li><strong>Eine Veröffentlichung zurücknehmen:</strong> Reise öffnen → <strong>Teilen</strong> → Veröffentlichung deaktivieren. Die Kopie im Feed verschwindet.</li>
+          <li><strong>Eine Veröffentlichung zurücknehmen:</strong> Reise bearbeiten → Sichtbarkeit <strong>Privat</strong>. Die Kopie im Feed verschwindet.</li>
           <li><strong>Ein Foto:</strong> Foto in der Reise antippen → löschen.</li>
+          <li><strong>Ein mit der Gruppe geteiltes Foto:</strong> Foto antippen → <strong>Nicht mehr mit der Gruppe teilen</strong>. Die Kopie auf dem Server wird gelöscht.</li>
           <li><strong>Ein Kommentar:</strong> auf den Kommentar tippen und halten → <strong>Löschen</strong>.</li>
-          <li><strong>Live-Standort:</strong> Reise → Standortfreigabe ausschalten. Die zuletzt übertragene Position wird gelöscht.</li>
-          <li><strong>Profil auf privat stellen:</strong> Einstellungen → Privatsphäre → privates Profil.</li>
+          <li><strong>Live-Standort:</strong> Einstellungen → <strong>Live-Standort mit Freunden teilen</strong> ausschalten. Die zuletzt übertragene Position wird gelöscht.</li>
+          <li><strong>Profil auf privat stellen:</strong> Einstellungen → <strong>Privates Konto</strong>.</li>
+          <li><strong>Absturzberichte und Nutzungsstatistik:</strong> Einstellungen → <strong>Diagnosedaten &amp; Nutzung teilen</strong> ausschalten.</li>
+          <li><strong>Eine Kopie deiner Daten:</strong> Einstellungen → <strong>Meine Daten herunterladen</strong>.</li>
         </ul>
 
         <h2>Die App löschen reicht nicht</h2>
         <p>Wenn du nur die App vom Gerät entfernst, bleiben dein Konto und deine Reisen auf dem Server bestehen und dein Abo läuft weiter. Nutze den Weg oben.</p>
 
         <h2>Ohne Zugriff auf das Konto</h2>
-        <p>Kommst du nicht mehr in dein Konto, schreib uns von der E-Mail-Adresse, mit der du dich registriert hast, an <a href="mailto:oskarpolster.business@gmail.com?subject=Voyeva%20Kontol%C3%B6schung">oskarpolster.business@gmail.com</a>. Wir bearbeiten die Anfrage innerhalb von 30 Tagen. Sende uns bitte niemals dein Passwort.</p>
+        <p>Kommst du nicht mehr in dein Konto, schreib uns von der E-Mail-Adresse, mit der du dich registriert hast, an <a href="mailto:oskarpolster.business@gmail.com?subject=Voyeva%20Kontol%C3%B6schung">oskarpolster.business@gmail.com</a>. Wir prüfen per Antwort an diese Adresse, dass die Anfrage von dir kommt, und löschen das Konto mit allen oben genannten Daten innerhalb von 30 Tagen. Sende uns bitte niemals dein Passwort.</p>
       </section>
 
       <section class="language" lang="en" id="en">
@@ -83,7 +96,8 @@
           <li>Your expenses and balances in those trips.</li>
           <li>Published trips in the feed, your comments and your reactions.</li>
           <li>Follower and following relationships, plus pending follow requests.</li>
-          <li>Your username is released; your live location share and push token are removed.</li>
+          <li>Your notifications, live location and push token; your shared photos and your profile picture, banner, trip covers and documents in our file storage.</li>
+          <li>Your username is blocked for 30 days so nobody can impersonate you, then released.</li>
           <li>The Firebase Authentication sign-in record including your email address.</li>
         </ul>
 
@@ -92,12 +106,21 @@
           <li><strong>Trips with several participants</strong> remain for the others, otherwise deleting your account would delete their trip too. Your contributions there are detached from your account and anonymised.</li>
           <li><strong>Expenses in shared trips</strong> remain as amounts so the others' balances still add up — without any reference to your account.</li>
           <li><strong>Abuse reports</strong> concerning you are kept for up to 12 months so repeat violations can be detected.</li>
-          <li><strong>Billing records</strong> from Apple are kept for as long as tax law requires. They contain no payment data.</li>
-          <li>Automatic backups expire after at most <strong>30 days</strong>. After that the deleted data is gone from those too.</li>
+          <li>A <strong>pseudonymised hash</strong> of your email address or sign-in identifier with the number of free AI requests used and whether a referral code was redeemed: 24 months, so free quotas cannot be claimed again by re-registering.</li>
+          <li><strong>Trip Pass purchases</strong> as a record with no link to your account, so a purchase cannot be redeemed twice.</li>
+          <li><strong>Billing records</strong> from Google Play or Apple are kept for as long as tax law requires. They contain no payment data.</li>
+          <li>Server logs expire after 30 days, crash reports after 90 days. There are no database backups in which deleted data lives on.</li>
         </ul>
 
         <h2 id="subscription">Cancel your subscription — separately!</h2>
-        <p class="notice warning">Deleting your Voyeva account does <strong>not</strong> cancel your Voyeva Pro subscription. The subscription belongs to your <em>App Store account</em>, not your Voyeva account. Cancel it <strong>before</strong> deleting your account.</p>
+        <p class="notice warning">Deleting your Voyeva account does <strong>not</strong> cancel your Voyeva Pro subscription. The subscription belongs to your <em>Google Play or App Store account</em>, not your Voyeva account. Cancel it <strong>before</strong> deleting your account.</p>
+        <p><strong>Android:</strong></p>
+        <ol>
+          <li>Open the Play Store → tap your profile picture at the top right.</li>
+          <li><strong>Payments &amp; subscriptions</strong> → <strong>Subscriptions</strong> → <strong>Voyeva</strong> → <strong>Cancel subscription</strong>.</li>
+        </ol>
+        <p>Request refunds for Google Play purchases at <a href="https://support.google.com/googleplay/workflow/9813244" rel="noopener noreferrer">support.google.com/googleplay</a>.</p>
+        <p><strong>iPhone and iPad:</strong></p>
         <ol>
           <li>Open iOS Settings → tap your name at the top.</li>
           <li><strong>Subscriptions</strong> → <strong>Voyeva</strong> → <strong>Cancel Subscription</strong>.</li>
@@ -107,18 +130,21 @@
         <h2>Delete individual things without giving up the account</h2>
         <ul>
           <li><strong>A trip:</strong> open it → <strong>⋯ → Delete trip</strong>.</li>
-          <li><strong>Unpublish:</strong> open the trip → <strong>Share</strong> → turn publishing off. The feed copy disappears.</li>
+          <li><strong>Unpublish:</strong> edit the trip → visibility <strong>Private</strong>. The feed copy disappears.</li>
           <li><strong>A photo:</strong> tap the photo in the trip → delete.</li>
+          <li><strong>A photo shared with the group:</strong> tap the photo → <strong>Stop sharing with the group</strong>. The copy on the server is deleted.</li>
           <li><strong>A comment:</strong> long-press the comment → <strong>Delete</strong>.</li>
-          <li><strong>Live location:</strong> trip → turn location sharing off. The last transmitted position is deleted.</li>
-          <li><strong>Make your profile private:</strong> Settings → Privacy → private profile.</li>
+          <li><strong>Live location:</strong> Settings → turn off <strong>Share live location with friends</strong>. The last transmitted position is deleted.</li>
+          <li><strong>Make your profile private:</strong> Settings → <strong>Private account</strong>.</li>
+          <li><strong>Crash reports and usage statistics:</strong> Settings → turn off <strong>Share diagnostics &amp; usage</strong>.</li>
+          <li><strong>A copy of your data:</strong> Settings → <strong>Download my data</strong>.</li>
         </ul>
 
         <h2>Deleting the app is not enough</h2>
         <p>Removing the app from your device leaves your account and trips on the server and your subscription running. Use the steps above.</p>
 
         <h2>If you cannot access your account</h2>
-        <p>Write to <a href="mailto:oskarpolster.business@gmail.com?subject=Voyeva%20account%20deletion">oskarpolster.business@gmail.com</a> from the email address you registered with. We handle the request within 30 days. Never send us your password.</p>
+        <p>Write to <a href="mailto:oskarpolster.business@gmail.com?subject=Voyeva%20account%20deletion">oskarpolster.business@gmail.com</a> from the email address you registered with. We confirm by replying to that address that the request comes from you, and delete the account with all the data listed above within 30 days. Never send us your password.</p>
       </section>
     </article>
   </main>
