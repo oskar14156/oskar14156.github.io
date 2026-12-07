@@ -88,8 +88,10 @@ a:focus-visible {
 .brand-mark {
   width: 40px;
   height: 40px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   border-radius: 50%;
   background: var(--color-ink);
   color: var(--color-white);

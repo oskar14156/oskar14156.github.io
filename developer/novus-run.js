@@ -43,13 +43,14 @@
   // (the browser composites a <video> on its own path). iPhone Safari keeps the video element: it never hands over seeks of a paused video reliably
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const LOCK = !/[?&]nolock/.test(location.search) && !IOS && !!(window.HTMLVideoElement && 'requestVideoFrameCallback' in HTMLVideoElement.prototype);
-  const WC = LOCK && !!(window.ScrubWC && window.ScrubWC.ok) && typeof VideoDecoder === 'function' && typeof EncodedVideoChunk === 'function' && !/[?&]nowc/.test(location.search);
+  const WC = !!(window.ScrubWC && window.ScrubWC.ok) && typeof VideoDecoder === 'function' && typeof EncodedVideoChunk === 'function' && !/[?&]nowc/.test(location.search);
   const attr = sec.querySelector('.nr-ge-attr') || document.createElement('span'), ge = sec.querySelector('.nr-ge'), cv = sec.querySelector('.nr-ge-ov'), dotEl = sec.querySelector('.nr-ge-dot');
   let videoOk = !!ge;
-  // a decode error (the phone freed the decoder) reloads the same file once, then streams it from the network, and only then gives up
+  // a decode error (the phone freed the decoder) falls back to streaming the MP4 over HTTP, then gives up
   let errs = 0;
   if (ge) ge.addEventListener('error', () => { if (!ge.getAttribute('src') && !ge.src) return; errs++;
-    if (errs <= 2 && loaded) { const s = errs === 1 ? ge.src : `/developer/media/novus-flight-${VID}-${loaded}${LITE}.mp4?v=1`; setTimeout(() => { ge.src = s; ge.load(); }, 300); return; }
+    const url = `/developer/media/novus-flight-${VID}-${loaded}${LITE}.mp4?v=1`;
+    if (errs <= 2 && loaded) { setTimeout(() => { ge.src = url; ge.load(); }, errs * 300); return; }
     videoOk = false; ge.style.display = 'none'; });
 
   let data = null, flight = null, ready = false, progress = 0, shown = 0, geT = 0;
@@ -288,19 +289,28 @@
   // Chrome/Android: the download feeds the player directly. The frame table sits at the front of the file, so the flight
   // plays from the first megabytes on and follows the download; only the not-yet-arrived part waits (with the progress pill)
   async function streamWC(url, g) {
+    let fullBuf = null, fullDone = false;
     const viaVideo = (why) => { window.__nrFell = String(why && (why.stack || why.message) || why || 'decoder'); if (g !== gen) return; if (wc) { wc.close(); wc = null; } fcT = -1; videoReady = false; ge.style.visibility = '';
-      fetchVideo(url, g).then((src) => { if (g !== gen || !src) return; ge.src = src; ge.load();
-        ge.addEventListener('loadeddata', () => { if (g === gen) { videoReady = true; if (ready) frame(); } }, { once: true }); }); };
+      const setSrc = (src) => { if (g !== gen || !src) return; ge.src = src; ge.load();
+        ge.addEventListener('loadeddata', () => { if (g === gen) { videoReady = true; if (ready) frame(); } }, { once: true }); };
+      if (IOS) return setSrc(url);
+      if (fullDone && fullBuf) return setSrc(URL.createObjectURL(new Blob([fullBuf], { type: 'video/mp4' })));
+      fetchVideo(url, g).then(setSrc); };
     try {
       const res = await fetch(url), len = +res.headers.get('content-length') || 0;
       if (!res.ok || !res.body || !len) throw new Error('stream');
-      const buf = new Uint8Array(len), rd = res.body.getReader(); let got = 0, checked = 0;
+      const rd = res.body.getReader();
+      let buf = new Uint8Array(len), got = 0, checked = 0;
       const moovIn = () => { for (let o = 0; o + 8 <= got;) { const size = ((buf[o] << 24) >>> 0) + (buf[o + 1] << 16) + (buf[o + 2] << 8) + buf[o + 3];
         const t = String.fromCharCode(buf[o + 4], buf[o + 5], buf[o + 6], buf[o + 7]); if (t === 'moov') return o + size <= got; if (size < 8) return false; o += size; } return false; };
       for (;;) {
         const { done, value } = await rd.read(); if (done) break;
         if (g !== gen) { rd.cancel().catch(() => {}); return; }
-        buf.set(value, got); got += value.length; loadPct = got / len;
+        if (got + value.length > buf.length) {
+          const grown = new Uint8Array(Math.max(buf.length * 2, got + value.length));
+          grown.set(buf.subarray(0, got)); buf = grown;
+        }
+        buf.set(value, got); got += value.length; loadPct = Math.min(1, got / Math.max(len, got));
         if (!wc && !checked && moovIn()) { checked = 1;
           const ix = mp4Index(buf);
           const ok = await VideoDecoder.isConfigSupported({ codec: ix.codec, description: ix.desc }).then((r) => r.supported, () => false);
@@ -308,11 +318,12 @@
           wc = makeWC(buf, () => schedule(), viaVideo, () => got); videoReady = true; }
         if (ready) { loadPill(shown); schedule(); }
       }
-      loadPct = 1; if (!wc) throw new Error('no index'); if (ready) { loadPill(shown); schedule(); }
+      fullBuf = buf.subarray(0, got); fullDone = true; loadPct = 1; if (!wc) throw new Error('no index'); if (ready) { loadPill(shown); schedule(); }
     } catch (e) { viaVideo(e); }
   }
 
   async function fetchVideo(url, g) {
+    if (IOS) return url;
     try {
       const res = await fetch(url); if (!res.ok || !res.body) throw new Error('http');
       const len = +res.headers.get('content-length') || 0, rd = res.body.getReader(), parts = []; let got = 0;
@@ -328,17 +339,6 @@
       ge.poster = `/developer/media/novus-flight-${VID}-${o}-poster.jpg?v=1`;
       fetchVideo(`/developer/media/novus-flight-${VID}-${o}${LITE}.mp4?v=1`, g).then((src) => {
         if (g !== gen || !src) return;
-        if (WC && src.startsWith('blob:')) {
-          const viaVideo = () => { if (g !== gen) return; if (wc) { wc.close(); wc = null; } fcT = -1; videoReady = false; ge.style.visibility = '';
-            ge.src = src; ge.load(); ge.addEventListener('loadeddata', () => { if (g === gen) { videoReady = true; if (ready) frame(); } }, { once: true }); };
-          fetch(src).then((r) => r.arrayBuffer()).then(async (ab) => { if (g !== gen) return;
-            const buf = new Uint8Array(ab), ix = mp4Index(buf);
-            const ok = await VideoDecoder.isConfigSupported({ codec: ix.codec, description: ix.desc }).then((r) => r.supported, () => false);
-            if (!ok || g !== gen) return ok ? null : viaVideo();
-            if (wc) wc.close(); wc = makeWC(buf, () => schedule(), viaVideo); videoReady = true; if (ready) frame(); })
-            .catch(viaVideo);   // no WebCodecs after all (or an unreadable file): the video path
-          return;
-        }
         const prev = ge.src; ge.src = src; ge.load(); if (prev && prev.startsWith('blob:')) URL.revokeObjectURL(prev);
         ge.addEventListener('loadeddata', () => { if (g === gen) { videoReady = true; if (ready) frame(); } }, { once: true });
       });

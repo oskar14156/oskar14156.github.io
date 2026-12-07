@@ -3,53 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Open or import a shared Novus workout plan.">
-  <title>Open a Shared Plan in Novus</title>
+  <meta name="description" content="Open a shared Novus workout plan.">
+  <title>Novus — Shared workout plan</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <a class="brand" href="index.html">NOVUS</a>
-    <nav aria-label="Main navigation"><a href="index.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Support</a><a href="privacy.html">Privacy</a><a href="privacy-choices.html">Privacy choices</a><a href="terms.html">Terms</a><a href="deletion.html">Delete account</a><a href="imprint.html">Legal notice</a>
+    </nav>
   </header>
   <main id="content">
     <section class="hero">
       <span class="eyebrow">Shared workout plan</span>
-      <h1>Open this plan in Novus.</h1>
-      <p id="intro">A Novus user shared a workout plan with you.</p>
+      <h1>Someone shared a plan with you</h1>
+      <p>Open it in Novus to add it to your own plans. Importing a shared plan is free.</p>
     </section>
+
+    <section class="grid" aria-label="Open the plan">
+      <div class="card">
+        <span class="pill">Have the app</span>
+        <h2>Open in Novus</h2>
+        <p>Tap below and Novus will open with the plan ready to import.</p>
+        <!-- href is filled in by script; without a code there is nothing to open. -->
+        <a class="button" id="open-app" href="#" hidden>Open in Novus</a>
+        <p id="no-code" hidden><strong>This link is missing its plan code.</strong> Ask the sender to share the plan again.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">New here</span>
+        <h2>Get Novus</h2>
+        <p>Install the app first, then come back to this page and tap “Open in Novus”.</p>
+        <a class="button" href="https://apps.apple.com/app/id6762137150" rel="noopener noreferrer">Download on the App&nbsp;Store</a>
+      </div>
+
+      <div class="card" id="manual-card" hidden>
+        <span class="pill">Manual</span>
+        <h2>Enter the code by hand</h2>
+        <p>If the button does not work, open Novus, go to <em>Plans → Import</em> and enter this code:</p>
+        <!-- Set via textContent, never innerHTML: this value comes from the URL. -->
+        <p><code id="plan-code" style="word-break:break-all;font-size:1.25rem;letter-spacing:.05em"></code></p>
+        <a class="button" id="copy-code" href="#">Copy code</a>
+      </div>
+    </section>
+
     <article>
-      <section>
-        <h2>Import the plan</h2>
-        <p id="code-copy">If you received an eight-character code, copy it and open Novus → Workouts → Plans → Import Plan.</p>
-        <p><a class="button" id="open-app" href="novus://plan">Open Novus</a></p>
-        <p class="notice" id="code-notice" hidden>Plan code: <strong id="plan-code"></strong></p>
-        <h2>Don’t have Novus?</h2>
-        <p><a href="https://apps.apple.com/app/id6741210393">Download Novus from the App Store</a>, then enter the shared code in Import Plan.</p>
-        <h2>Before you import</h2>
-        <p>Review the plan and adjust exercises, weights, repetitions and rest periods to your experience and abilities. Shared plans are user-created content and are not medical advice.</p>
+      <section lang="de">
+        <h2>Auf Deutsch</h2>
+        <p>Jemand hat einen Trainingsplan mit dir geteilt. Tippe auf „Open in Novus“, um ihn in der App zu öffnen. Wenn du Novus noch nicht hast, installiere zuerst die App und öffne diese Seite danach erneut.</p>
+        <p>Falls der Knopf nicht funktioniert, öffne Novus, gehe zu <em>Pläne → Importieren</em> und gib den oben angezeigten Code ein. Das Importieren geteilter Pläne ist kostenlos.</p>
       </section>
     </article>
   </main>
-  <footer>© 2026 Novus · Oskar Polster<nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Support</a></nav></footer>
+  <footer>© 2026 Novus · Oskar Polster<nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="privacy-choices.html">Privacy choices</a><a href="terms.html">Terms</a><a href="imprint.html">Legal notice</a></nav></footer>
+
   <script>
-    (() => {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get("c");
-      const data = params.get("d");
-      const appURL = new URL("novus://plan");
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    // `c` is an 8-char published code; `d` is the older self-contained payload.
+    var short = params.get('c');
+    var payload = params.get('d');
 
-      if (code && /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(code)) {
-        appURL.searchParams.set("c", code);
-        document.getElementById("plan-code").textContent = code;
-        document.getElementById("code-notice").hidden = false;
-      } else if (data && data.length <= 200000) {
-        appURL.searchParams.set("d", data);
-      }
+    // Whitelist the charset before putting anything in a URL or on the page. Both forms are
+    // base64url, so anything outside this set means the link was mangled or crafted.
+    var SAFE = /^[A-Za-z0-9_-]+$/;
+    var value = null, param = null;
+    if (short && SAFE.test(short) && short.length <= 32) {
+      value = short; param = 'c';
+    } else if (payload && SAFE.test(payload) && payload.length <= 200000) {
+      value = payload; param = 'd';
+    }
 
-      document.getElementById("open-app").href = appURL.toString();
-    })();
+    var openBtn = document.getElementById('open-app');
+    var noCode = document.getElementById('no-code');
+
+    if (!value) {
+      noCode.hidden = false;
+      return;
+    }
+
+    openBtn.href = 'novus://plan?' + param + '=' + encodeURIComponent(value);
+    openBtn.hidden = false;
+
+    // Only the short code is worth showing — nobody is retyping a multi-kilobyte payload.
+    if (param === 'c') {
+      var codeEl = document.getElementById('plan-code');
+      codeEl.textContent = value;
+      document.getElementById('manual-card').hidden = false;
+
+      document.getElementById('copy-code').addEventListener('click', function (e) {
+        e.preventDefault();
+        var done = function () { e.target.textContent = 'Copied'; };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(value).then(done, function () {});
+        }
+      });
+    }
+
+    // Deliberately NOT auto-redirecting on load: if Novus is not installed, navigating to a
+    // custom scheme makes Safari show a bare "cannot open page" error, which looks broken.
+    // A tap is one extra step and always explains itself.
+  })();
   </script>
 </body>
 </html>

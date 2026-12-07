@@ -20,7 +20,7 @@
     <canvas class="rw-cv" aria-hidden="true"></canvas>
     <div class="rw-copy"><p class="rw-meta">RiseProof · the alarm</p><h2 class="rw-title">It stops ringing when you're actually up.</h2></div>
     <div class="rw-card">
-      <div class="rw-row"><span class="rw-bell">⏰</span><span class="rw-time">06:30</span></div>
+      <div class="rw-row"><span class="rw-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M2 8c0-2.2.7-4.3 2-6"/><path d="M22 8a10 10 0 0 0-2-6"/></svg></span><span class="rw-time">06:30</span></div>
       <p class="rw-status">Snooze locked · mission running</p>
       <p class="rw-mission">Push-ups, counted by the camera</p>
       <div class="rw-count"><span class="rw-n">–</span><small>/ 10</small></div>
@@ -34,11 +34,15 @@
   const part = () => ({ a: {}, style: {}, setAttribute(k, v) { this.a[k] = v; } });
   const E = { trunk: part(), legF: part(), legB: part(), head: part(), armF: part(), armB: part(), bones: part(), box: part(), pose: part(),
     dots: Array.from({ length: 7 }, part), n: q('.rw-n'), bar: q('.rw-bar span'), blanket: part(), rings: part(), phone: part(), pglow: part(), shadow: part() };
-  const cv = q('.rw-cv'), g2 = cv.getContext('2d'); let cvK = null;
+  const sky = q('.rw-sky'), sun = q('.rw-sun');
+  const RING1 = new Path2D('M530 350 a30 30 0 0 1 44 0'), RING2 = new Path2D('M520 336 a46 46 0 0 1 64 0');
+  const cv = q('.rw-cv'), g2 = cv.getContext('2d'); let cvK = null, needsPaint = true, lastBar = -1, lastDone = null, lastDawn = '';
   const sizeCv = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); const k = Math.min(r.width / 900, r.height / 360);
     cvK = [dpr * k, dpr * ((r.width - 900 * k) / 2 - 80 * k), dpr * (r.height - 360 * k - 130 * k)]; };   // viewBox 80 130 900 360, xMidYMax meet, as the SVG
-  addEventListener('resize', () => { cvK = null; }, { passive: true });
+  { let w = innerWidth, t = 0; const touch = matchMedia('(pointer: coarse)').matches;
+    addEventListener('resize', () => { clearTimeout(t); const fn = () => { cvK = null; needsPaint = true; };
+      if (!touch || innerWidth !== w) { w = innerWidth; fn(); } else t = setTimeout(fn, 250); }, { passive: true }); }
   // duvet outline: over the sleeper (BL0), kicked off the front of the bed to the floor (BL1); same points, interpolated
   const BL0 = [[224, 384], [220, 340], [234, 316], [290, 312], [346, 320], [410, 322], [470, 320], [500, 330], [504, 384]];
   const BL1 = [[262, 474], [256, 420], [258, 368], [300, 354], [350, 352], [400, 354], [446, 358], [458, 410], [462, 474]];
@@ -49,7 +53,7 @@
     g.lineCap = 'round'; g.lineJoin = 'round';
     // phone glow, rings, the phone (shaking while it rings)
     g.globalAlpha = op(E.pglow, .15); const rg = g.createRadialGradient(552, 374, 0, 552, 374, 60); rg.addColorStop(0, 'rgba(110,231,255,.6)'); rg.addColorStop(1, 'rgba(110,231,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(552, 374, 60, 0, 7); g.fill();
-    g.globalAlpha = op(E.rings, 0); if (g.globalAlpha > 0) { g.strokeStyle = CYAN; g.lineWidth = 3; g.stroke(new Path2D('M530 350 a30 30 0 0 1 44 0')); g.stroke(new Path2D('M520 336 a46 46 0 0 1 64 0')); }
+    g.globalAlpha = op(E.rings, 0); if (g.globalAlpha > 0) { g.strokeStyle = CYAN; g.lineWidth = 3; g.stroke(RING1); g.stroke(RING2); }
     const sh = /translate\(([-\d.]+)/.exec(E.phone.a.transform || ''); g.globalAlpha = 1; g.fillStyle = CYAN; g.beginPath(); g.roundRect(540 + (sh ? +sh[1] : 0), 370, 24, 12, 3); g.fill();
     g.globalAlpha = op(E.shadow, 0); if (g.globalAlpha > 0) { g.fillStyle = '#000'; g.beginPath(); g.ellipse(+E.shadow.a.cx || 700, G + 10, 200, 9, 0, 0, 7); g.fill(); }
     // the sleeper
@@ -125,7 +129,7 @@
     E.blanket.setAttribute('b', sm(span(p, .1, .21)));
     const reps = p < .51 ? 7 : Math.min(10, 7 + Math.floor(span(p, .51, .84) * 3 + .5));
     { const v = String(p < .27 ? '–' : reps); if (E.n._t !== v) { E.n._t = v; E.n.textContent = v; } }
-    E.bar.style.transform = `scaleX(${p < .27 ? 0 : reps / 10})`;
+    { const bv = p < .27 ? 0 : reps / 10; if (bv !== lastBar) { lastBar = bv; E.bar.style.transform = `scaleX(${bv})`; } }
     const ov = span(p, .47, .5) * (1 - span(p, .84, .88));
     E.pose.style.opacity = ov;
     if (ov > 0) {
@@ -136,12 +140,12 @@
       E.box.setAttribute('d', `M${x0} ${y0 + c}V${y0}H${x0 + c} M${x1 - c} ${y0}H${x1}V${y0 + c} M${x1} ${y1 - c}V${y1}H${x1 - c} M${x0 + c} ${y1}H${x0}V${y1 - c}`);
     }
     E.shadow.setAttribute('cx', (j.A[0] + j.S[0]) / 2); E.shadow.style.opacity = p > .4 ? .35 : 0;
-    host.classList.toggle('is-done', p > .84);
-    host.style.setProperty('--dawn', sm(span(p, .84, .95)));
+    { const done = p > .84; if (done !== lastDone) { lastDone = done; host.classList.toggle('is-done', done); } }
+    { const dawn = sm(span(p, .84, .95)).toFixed(4); if (dawn !== lastDawn) { lastDawn = dawn; if (sky) sky.style.setProperty('--dawn', dawn); if (sun) sun.style.setProperty('--dawn', dawn); } }
   }
-  let inView = false; new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { rootMargin: '20% 0px' }).observe(host);
-  gsap.ticker.add((t) => { if (inView) { frame(progress, t); paint(); } });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { progress = 1; return; }
-  ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', onUpdate: (st) => { progress = st.progress; } });
+  let inView = false; new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) needsPaint = true; }, { rootMargin: '20% 0px' }).observe(host);
+  gsap.ticker.add((t) => { if (!inView) return; if (progress < .84 || needsPaint) { needsPaint = false; frame(progress, t); paint(); } });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { progress = 1; needsPaint = true; return; }
+  ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', onUpdate: (st) => { progress = st.progress; needsPaint = true; } });
   ScrollTrigger.create({ trigger: host, start: 'top 80px', end: 'bottom top', toggleClass: { targets: document.body, className: 'rw-active' } });
 })();

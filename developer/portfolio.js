@@ -81,6 +81,12 @@
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Smooth scroll ---------- */
+  window.pfScrollTo = (target) => {
+    if (!target) return;
+    const off = target.classList.contains('app-block') ? 0 : -76;
+    if (window.pfLenis) window.pfLenis.scrollTo(target, { offset: off, duration: 1.4 });
+    else window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY + off), behavior: 'smooth' });
+  };
   if (window.Lenis) {
     const lenis = new Lenis({ lerp: .11, wheelMultiplier: 1 });
     window.pfLenis = lenis;
@@ -88,13 +94,15 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (ev) => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (!target) return;
-      ev.preventDefault();
-      lenis.scrollTo(target, { offset: -70, duration: 1.4 });
-    }));
   }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (ev) => {
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    ev.preventDefault();
+    window.pfScrollTo(target);
+  }));
 
   /* ---------- Header and Android address bar follow the colour under the header ----------
      The colour bands of the page are measured once (after load, after every ScrollTrigger refresh, on theme change);
@@ -218,16 +226,18 @@
   document.querySelectorAll('.chip').forEach((chip) => {
     const cs = getComputedStyle(chip);
     const d = parseFloat(cs.getPropertyValue('--d')) || 1;
-    const vw = window.innerWidth / 100, vh = window.innerHeight / 100;
-    // phones: fewer chips (their paths never cross), each kept inside the screen
-    if (window.innerWidth < 600 && chip.classList.contains('chip-wide')) { chip.style.display = 'none'; return; }
-    const lim = window.innerWidth / 2 - chip.offsetWidth / 2 - 10;
-    const x = Math.max(-lim, Math.min(lim, parseFloat(cs.getPropertyValue('--x')) * vw)), y = parseFloat(cs.getPropertyValue('--y')) * vh;
-    gsap.set(chip, { xPercent: -50, yPercent: -50, x });
-    gsap.fromTo(chip, { y: y + d * 220, opacity: 0 }, {
-      y: y - d * 220, opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: '#flight', start: 'top 60%', end: 'bottom top', scrub: true },
-    });
+    const xvw = parseFloat(cs.getPropertyValue('--x')) || 0;
+    const yvh = parseFloat(cs.getPropertyValue('--y')) || 0;
+    const calcX = () => {
+      const lim = window.innerWidth / 2 - chip.offsetWidth / 2 - 10;
+      return Math.max(-lim, Math.min(lim, xvw * (window.innerWidth / 100)));
+    };
+    gsap.set(chip, { xPercent: -50, yPercent: -50 });
+    gsap.fromTo(chip,
+      { x: calcX, y: () => yvh * (window.innerHeight / 100) + d * 220, opacity: 0 },
+      { x: calcX, y: () => yvh * (window.innerHeight / 100) - d * 220, opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: '#flight', start: 'top 60%', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }
+    );
   });
 
   /* ---------- 3b · Open the work: each window rises over the previous one ---------- */
@@ -236,13 +246,27 @@
   if (wins.length && !matchMedia('(max-width: 640px)').matches) {
     root.classList.add('has-stack');
     document.querySelector('.stack').style.setProperty('--wins', wins.length);
-    wins.forEach((w, i) => { if (i) gsap.set(w, { y: () => window.innerHeight, rotateX: 18, scale: .94 }); w.style.zIndex = i + 1; });
+    wins.forEach((w, i) => {
+      if (i) gsap.set(w, { y: () => window.innerHeight, rotateX: 18, scale: .94 });
+      w.style.zIndex = i + 1;
+      w.style.pointerEvents = i === 0 ? 'auto' : 'none';
+      w.tabIndex = i === 0 ? 0 : -1;
+      w.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+    });
     const tl = gsap.timeline({ scrollTrigger: { trigger: '.stack', start: 'top top', end: 'bottom bottom', scrub: 1,
-      onUpdate: (st) => { const a = Math.min(wins.length - 1, Math.round(st.progress * (wins.length - 1))); wins.forEach((w, i) => { w.style.pointerEvents = i === a ? 'auto' : 'none'; }); } } });
+      onUpdate: (st) => {
+        const a = Math.min(wins.length - 1, Math.round(st.progress * (wins.length - 1)));
+        wins.forEach((w, i) => {
+          const on = i === a;
+          w.style.pointerEvents = on ? 'auto' : 'none';
+          w.tabIndex = on ? 0 : -1;
+          w.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+      } } });
     wins.forEach((w, i) => {
       if (!i) return;
       tl.to(w, { y: 0, rotateX: 0, scale: 1, duration: 1, ease: 'power2.out' }, i - 1)
-        .to(wins[i - 1], { scale: .92, yPercent: -1.5, opacity: .3, filter: 'blur(2px)', duration: 1, ease: 'power1.in' }, i - 1);
+        .to(wins[i - 1], { scale: .92, yPercent: -1.5, opacity: .3, duration: 1, ease: 'power1.in' }, i - 1);
     });
     tl.to({}, { duration: .4 });
   }
@@ -274,22 +298,6 @@
       .fromTo(r, { xPercent: 0, rotate: 0, y: 80, rotateY: 0 }, { xPercent: 64, rotate: 9, y: 36, rotateY: -18, ease: 'none' }, 0)
       .fromTo(c, { y: 160, scale: .88 }, { y: 0, scale: 1, ease: 'none' }, 0);
   });
-
-  /* Stub: receipt slides into the phone, lines light up as they are "read" */
-  const scan = document.querySelector('.scan');
-  if (scan) {
-    const lines = scan.querySelectorAll('.receipt li');
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: scan, start: 'top 80%', end: 'bottom 40%', scrub: 1,
-        onUpdate: (s) => lines.forEach((li, i) => li.classList.toggle('is-read', s.progress > .18 + i * .07)),
-      },
-    })
-      .fromTo('.receipt', { xPercent: -95, yPercent: -10, rotate: -14 }, { xPercent: -58, yPercent: -6, rotate: -6, ease: 'none', duration: .45 })
-      .fromTo('.scan-beam', { yPercent: -110 }, { yPercent: 480, ease: 'none', duration: .55 }, .1)
-      .to('.receipt', { xPercent: -20, scale: .6, opacity: 0, rotate: 0, ease: 'power2.in', duration: .4 }, .6)
-      .fromTo('.scan-phone', { rotate: 4, xPercent: 34 }, { rotate: 0, xPercent: 0, ease: 'none', duration: .4 }, .6);
-  }
 
   /* ---------- Visitor stats (GoatCounter, no cookies): how far people get, one event per section and visit ---------- */
   { const sent = new Set(), queue = []; let busy = false;   // one event a second at most: GoatCounter answers bursts with 429

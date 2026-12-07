@@ -8,19 +8,25 @@
     const find = (a, b, type) => { for (let o = a; o + 8 <= b;) { let size = u32(o), h = 8; const t = String.fromCharCode(buf[o + 4], buf[o + 5], buf[o + 6], buf[o + 7]);
       if (size === 1) { size = Number(dv.getBigUint64(o + 8)); h = 16; } else if (size === 0) size = b - o; if (size < 8) return null; if (t === type) return [o + h, o + size]; o += size; } return null; };
     const path = (types, from = [0, buf.length]) => { let r = from; for (const t of types) { r = find(r[0], r[1], t); if (!r) return null; } return r; };
-    const stbl = path(['moov', 'trak', 'mdia', 'minf', 'stbl']), box = (t) => find(stbl[0], stbl[1], t);
-    const st = box('stsd'), e0 = st[0] + 8, avcC = find(e0 + 8 + 78, e0 + u32(e0), 'avcC'), desc = buf.slice(avcC[0], avcC[1]);
-    const sz = box('stsz'), fixed = u32(sz[0] + 4), n = u32(sz[0] + 8), size = new Uint32Array(n); for (let i = 0; i < n; i++) size[i] = fixed || u32(sz[0] + 12 + i * 4);
+    const stbl = path(['moov', 'trak', 'mdia', 'minf', 'stbl']);
+    if (!stbl) throw new Error('mp4-index');
+    const box = (t) => find(stbl[0], stbl[1], t);
+    const st = box('stsd'); if (!st) throw new Error('mp4-index');
+    const e0 = st[0] + 8, avcC = find(e0 + 8 + 78, e0 + u32(e0), 'avcC'); if (!avcC) throw new Error('mp4-index');
+    const desc = buf.slice(avcC[0], avcC[1]);
+    const sz = box('stsz'), sc = box('stsc'), tt = box('stts'), md = path(['moov', 'trak', 'mdia', 'mdhd']);
     let co = box('stco'), big = false; if (!co) { co = box('co64'); big = true; }
-    const nc = u32(co[0] + 4), sc = box('stsc'), ns = u32(sc[0] + 4), off = new Float64Array(n);
+    if (!sz || !co || !sc || !tt || !md) throw new Error('mp4-index');
+    const fixed = u32(sz[0] + 4), n = u32(sz[0] + 8), size = new Uint32Array(n); for (let i = 0; i < n; i++) size[i] = fixed || u32(sz[0] + 12 + i * 4);
+    const nc = u32(co[0] + 4), ns = u32(sc[0] + 4), off = new Float64Array(n);
     for (let c = 0, i = 0; c < nc && i < n; c++) { let per = 1; for (let k = 0; k < ns; k++) if (c + 1 >= u32(sc[0] + 8 + k * 12)) per = u32(sc[0] + 12 + k * 12);
       let o = big ? Number(dv.getBigUint64(co[0] + 8 + c * 8)) : u32(co[0] + 8 + c * 4); for (let k = 0; k < per && i < n; k++) { off[i] = o; o += size[i]; i++; } }
     const key = new Uint8Array(n), ss = box('stss'); if (ss) { const m = u32(ss[0] + 4); for (let k = 0; k < m; k++) key[u32(ss[0] + 8 + k * 4) - 1] = 1; } else key.fill(1);
-    const tt = box('stts'), pts = new Float64Array(n); let d = 0; { const m = u32(tt[0] + 4); for (let k = 0, i = 0, t = 0; k < m; k++) { const cnt = u32(tt[0] + 8 + k * 8); d = d || u32(tt[0] + 12 + k * 8); for (let j = 0; j < cnt && i < n; j++) { pts[i++] = t; t += u32(tt[0] + 12 + k * 8); } } }
+    const pts = new Float64Array(n); let d = 0; { const m = u32(tt[0] + 4); for (let k = 0, i = 0, t = 0; k < m; k++) { const cnt = u32(tt[0] + 8 + k * 8); d = d || u32(tt[0] + 12 + k * 8); for (let j = 0; j < cnt && i < n; j++) { pts[i++] = t; t += u32(tt[0] + 12 + k * 8); } } }
     const ct = box('ctts'); if (ct) { const v1 = buf[ct[0]] === 1, m = u32(ct[0] + 4); for (let k = 0, i = 0; k < m; k++) { const cnt = u32(ct[0] + 8 + k * 8), o = v1 ? dv.getInt32(ct[0] + 12 + k * 8) : u32(ct[0] + 12 + k * 8); for (let j = 0; j < cnt && i < n; j++) pts[i++] += o; } }
     let p0 = Infinity; for (let i = 0; i < n; i++) p0 = Math.min(p0, pts[i]);
     const frameOf = new Int32Array(n), sampleOf = new Int32Array(n); for (let i = 0; i < n; i++) { const f = Math.round((pts[i] - p0) / d); frameOf[i] = f; if (f >= 0 && f < n) sampleOf[f] = i; }
-    const md = path(['moov', 'trak', 'mdia', 'mdhd']), tsc = buf[md[0]] === 1 ? u32(md[0] + 20) : u32(md[0] + 12);
+    const tsc = buf[md[0]] === 1 ? u32(md[0] + 20) : u32(md[0] + 12);
     return { n, fps: tsc / d, desc, size, off, key, frameOf, sampleOf, codec: 'avc1.' + [desc[1], desc[2], desc[3]].map((x) => x.toString(16).padStart(2, '0')).join('') };
   }
   function makeWC(buf, onFrame, onFail, avail = () => buf.length) {
@@ -85,7 +91,7 @@
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return { c, gl, put(vf) { const w = vf.displayWidth || vf.width, h = vf.displayHeight || vf.height; if (c.width !== w) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+    return { c, gl, put(vf) { const w = vf.displayWidth || vf.width, h = vf.displayHeight || vf.height; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
   } catch (e) { return null; } }
   const ok = typeof VideoDecoder === 'function' && typeof EncodedVideoChunk === 'function';

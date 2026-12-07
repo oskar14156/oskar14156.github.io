@@ -106,7 +106,10 @@
     gl.uniform3fv(uInk, hex(dark ? '#e8e7dd' : '#111916'));
   };
 
+  const cue = stage.querySelector('.intro-cue');
   let progress = 0, target = 0, raf = 0, px = .5, py = .5, inf = 0, infTarget = 0, timer;
+  let inView = true, lastCue = '', lastOp = '', lastCream = null;
+  new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) update(); }, { rootMargin: '15% 0px' }).observe(track);
   const resize = () => {
     const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
     const d = Math.min(window.devicePixelRatio || 1, 1.4, Math.sqrt(1300000 / (w * h)));
@@ -120,10 +123,15 @@
     gl.uniform2f(uPtr, px, py);
     gl.uniform1f(uInf, inf);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
-    track.style.setProperty('--ink', progress.toFixed(4));
+    if (cue) {
+      const co = Math.max(0, 1 - progress * 10).toFixed(3);
+      if (co !== lastCue) { lastCue = co; cue.style.opacity = co; }
+    }
     const f = dark ? Math.min(1, Math.max(0, (progress - .8) / .16)) : 0;
-    canvas.style.opacity = String(1 - f * f * (3 - 2 * f));
-    document.body.classList.toggle('ink-cream', dark && progress > .42 && progress < .9);
+    const op = (1 - f * f * (3 - 2 * f)).toFixed(4);
+    if (op !== lastOp) { lastOp = op; canvas.style.opacity = op; }
+    const cream = dark && progress > .42 && progress < .9;
+    if (cream !== lastCream) { lastCream = cream; document.body.classList.toggle('ink-cream', cream); }
   };
   const frame = () => {
     raf = 0;
@@ -135,12 +143,15 @@
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const update = () => {
+    if (!inView && (target === 0 || target === 1) && progress === target && inf === 0 && (window.scrollY > track.offsetHeight + 100 || window.scrollY === 0)) return;
     const distance = Math.max(1, track.offsetHeight - window.innerHeight);
-    target = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / distance));
+    const next = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / distance));
+    if (next === target && progress === target) return;
+    target = next;
     kick();
   };
   stage.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
+    if (!inView || e.pointerType === 'touch') return;
     const r = stage.getBoundingClientRect();
     px = (e.clientX - r.left) / r.width;
     py = 1 - (e.clientY - r.top) / r.height;

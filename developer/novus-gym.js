@@ -195,7 +195,9 @@
   let inView = false; new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { rootMargin: '20% 0px' }).observe(host);
   // drawn only when the scroll moved (the pose depends on nothing else)
   gsap.ticker.add((time) => { if (inView && progress !== lastP) { lastP = progress; frame(progress, time); paint(); } });
-  addEventListener('resize', () => { cvK = null; lastP = -1; }, { passive: true });
+  { let w = innerWidth, t = 0; const touch = matchMedia('(pointer: coarse)').matches;
+    addEventListener('resize', () => { clearTimeout(t); const fn = () => { cvK = null; lastP = -1; };
+      if (!touch || innerWidth !== w) { w = innerWidth; fn(); } else t = setTimeout(fn, 250); }, { passive: true }); }
   if (reduce) { progress = .4; return; }
   ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', onUpdate: (st) => { progress = st.progress; } });
   ScrollTrigger.create({ trigger: host, start: 'top 80px', end: 'bottom top', toggleClass: { targets: document.body, className: 'ng-active' } });

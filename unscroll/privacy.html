@@ -18,7 +18,7 @@
       <span class="eyebrow">Privacy</span>
       <h1>Privacy Policy</h1>
       <p>Unscroll keeps your data on your device on both iOS and Android. There is no account, no server operated by us and no tracking.</p>
-      <span class="pill">Last updated: 28 November 2026</span>
+      <span class="pill">Last updated: 30 November 2026</span>
     </section>
     <article>
       <section>
@@ -48,10 +48,11 @@
         </ul>
         <p>Unscroll never records screenshots, keystrokes, passwords, messages or browsing history, and never sends any Accessibility data to any server. You can decline Accessibility permission (usage stats still work) or disable it anytime in Android Accessibility Settings.</p>
 
-        <h2>6. Camera, Motion &amp; NFC (on-device only)</h2>
+        <h2>6. Camera, Motion, Notifications &amp; NFC (on-device only)</h2>
         <ul>
           <li><strong>Camera (Move unlock):</strong> When you choose push-ups or squats to unlock, Unscroll uses the front camera solely on-device (Apple Vision on iOS; Google ML Kit Pose Detection via CameraX on Android) to count repetitions. No photo or video is ever saved or transmitted.</li>
           <li><strong>Step Counter (Android):</strong> When you choose walking steps to unlock, Unscroll reads hardware step counts locally during the active unlock session.</li>
+          <li><strong>Notification access (Android, optional):</strong> If you grant it, Unscroll holds back notifications from apps that are locked right now and lets Android show them again when the lock ends, and it pauses video or audio that a locked app is playing when the lock screen appears. Only a notification's app, flags and category are looked at; its title and text are never read or stored, and nothing leaves your device.</li>
           <li><strong>NFC (Android):</strong> When you pair an NFC card or tag as a physical focus key, Unscroll reads only its hardware UID (stored as a local salted SHA-256 hash) or a local <code>unscroll://brick/</code> tag record. No personal or payment card data is read, stored or transmitted.</li>
         </ul>
 
@@ -70,6 +71,7 @@
           <li><strong>Screen Time (iOS) / Usage Access &amp; Accessibility (Android):</strong> needed to measure usage locally and enforce your app, short-form and domain locks.</li>
           <li><strong>Camera &amp; Physical Activity (optional):</strong> only used when you select exercise or step unlocks.</li>
           <li><strong>Notifications (optional):</strong> used for trial-ending reminders, lock alerts, active lock countdowns and weekly reports.</li>
+          <li><strong>Notification access (Android, optional):</strong> only used to hold back notifications of locked apps until the lock ends and to pause what a locked app is playing.</li>
         </ul>
         <p>All permissions can be revoked anytime in iOS or Android Settings. Revoking blocking permissions also ends any running lock.</p>
 

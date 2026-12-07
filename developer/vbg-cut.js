@@ -9,8 +9,8 @@
     <div class="vc-copy"><p class="vc-meta">Video Background Remover · on the phone</p><h2 class="vc-title">Cut out once. Put anything behind it.</h2></div>
     <div class="vc-card">
       ${BGS.map(([, c]) => `<div class="vc-bg ${c}"></div>`).join('')}
-      <img class="vc-man" src="/developer/shots/vbgx/man.png" alt="">
-      <div class="vc-orig"><img src="/developer/shots/vbgx/photo.jpg" alt=""></div>
+      <img class="vc-man" src="/developer/shots/vbgx/man.png" alt="" width="366" height="656" loading="lazy" decoding="async">
+      <div class="vc-orig"><img src="/developer/shots/vbgx/photo.jpg" alt="" width="366" height="656" loading="lazy" decoding="async"></div>
       <div class="vc-scan"></div>
     </div>
     <ul class="vc-chips">${BGS.map(([n]) => `<li>${n}</li>`).join('')}</ul>
@@ -31,8 +31,14 @@
     tl.fromTo(bgs[i], { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(150% at 50% 40%)', duration: .08, ease: 'power2.inOut' }, t);
   }
   tl.fromTo(q('.vc-foot'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .05 }, .86).to({}, { duration: .05 }, .95);
-  tl.eventCallback('onUpdate', () => { const p = tl.progress(); const idx = p < .3 ? -1 : Math.min(BGS.length - 1, Math.floor((p - .34 + .09) / .13) + (p >= .3 && p < .38 ? 0 : 0));
-    chips.forEach((c, i) => c.classList.toggle('is-on', i === Math.max(idx, p >= .3 ? 0 : -1))); });
+  let lastIdx = -2;
+  tl.eventCallback('onUpdate', () => {
+    const p = tl.progress();
+    const active = p < .3 ? -1 : Math.min(BGS.length - 1, Math.max(0, Math.floor((p - .25) / .13)));
+    if (active === lastIdx) return;
+    lastIdx = active;
+    chips.forEach((c, i) => c.classList.toggle('is-on', i === active));
+  });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.progress(1); return; }
   ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', scrub: .5, animation: tl, invalidateOnRefresh: true });
   ScrollTrigger.create({ trigger: host, start: 'top 80px', end: 'bottom top', toggleClass: { targets: document.body, className: 'vc-active' } });

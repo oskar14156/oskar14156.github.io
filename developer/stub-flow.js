@@ -49,7 +49,7 @@
       <g class="sf-total" opacity="0"><text x="${X0 + 11}" y="${Y0 - 22}" text-anchor="middle" class="sf-mono sf-amt">€${TOTAL.toFixed(2)}</text></g>
       ${sorted.map((it) => `<rect class="sf-chip" data-i="${it.i}" x="0" y="0" width="22" height="${it.h}" rx="5" fill="${CAT[it.cat]}" opacity="0"/>`).join('')}
     </svg>
-    <div class="sf-phone"><div class="device"><div class="device-screen"><img src="/developer/shots/stub-3.jpg?v=4" alt="" loading="lazy"></div><img class="device-frame" src="/developer/shots/frame-black.png" alt=""></div></div>
+    <div class="sf-phone"><div class="device"><div class="device-screen"><img src="/developer/shots/stub-3.jpg?v=4" srcset="/developer/shots/w480/stub-3.jpg?v=4 480w, /developer/shots/stub-3.jpg?v=4 900w" sizes="(max-width: 900px) 52vw, 300px" alt="Year of categorized receipts in Stub" loading="lazy" width="900" height="1956" decoding="async"></div><img class="device-frame" src="/developer/shots/frame-black.png" srcset="/developer/shots/w480/frame-black.png 520w, /developer/shots/frame-black.png 980w" sizes="(max-width: 900px) 52vw, 300px" alt="" loading="lazy" width="980" height="2000" decoding="async"></div></div>
     <div class="sf-cap sf-cap-1"><p class="sf-meta">Stub · a real receipt</p><p class="sf-big">Every line is read on the phone and sorted into a category.</p></div>
     <div class="sf-cap sf-cap-2"><p class="sf-meta">Where the money went</p><p class="sf-big">One receipt becomes a flow. A year of them becomes this.</p></div>
   </div>`;
@@ -57,35 +57,38 @@
   const q = (s) => host.querySelector(s), qa = (s) => [...host.querySelectorAll(s)];
   const rows = qa('.sf-row'), chips = qa('.sf-chip');
   const rowY = (i) => RY + 118 + i * ROW;
-  const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-  tl.fromTo('.sf-cap-1', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .04 }, .02).to('.sf-cap-1', { opacity: 0, y: -24, duration: .04 }, .4)
-    .fromTo(q('.sf-receipt'), { x: -120, y: 60, rotation: -6, transformOrigin: '50% 50%' }, { x: 0, y: 0, rotation: -2, duration: .08, ease: 'power2.out' }, 0)
-    .to(q('.sf-beam'), { opacity: 1, duration: .01 }, .08)
-    .fromTo(q('.sf-beam'), { attr: { y: RY + 60 } }, { attr: { y: RY + 118 + ITEMS.length * ROW - 40 }, duration: .22 }, .08)
-    .to(q('.sf-beam'), { opacity: 0, duration: .02 }, .3);
-  rows.forEach((r, i) => tl.to(r.querySelector('.sf-hl'), { opacity: .35, duration: .015 }, .1 + i * .026));
-  // chips leave the rows and stack into the total bar
-  chips.forEach((c) => {
-    const i = +c.dataset.i, it = sorted.find((s) => s.i === i), k = sorted.indexOf(it);
-    tl.set(c, { opacity: 1, attr: { x: RX + 320, y: rowY(i) + 4, width: 14, height: 30 } }, .34 + k * .012)
-      .to(c, { attr: { x: X0, y: it.y, width: 22, height: it.h }, duration: .09, ease: 'power3.inOut' }, .34 + k * .012);
-  });
-  tl.to(q('.sf-receipt'), { opacity: .35, x: -40, duration: .08 }, .42)
-    .to(q('.sf-total'), { opacity: 1, duration: .03 }, .5)
-    .to(q('.sf-grow'), { attr: { width: X1 - X0 + 20 }, duration: .16, ease: 'power2.inOut' }, .5)
-    .to(qa('.sf-node'), { opacity: 1, duration: .03, stagger: .015 }, .6)
-    .fromTo('.sf-cap-2', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .04 }, .66)
-    .fromTo(q('.sf-phone'), { xPercent: 120, rotation: 8, opacity: 0 }, { xPercent: 0, rotation: -3, opacity: 1, duration: .14, ease: 'power3.out' }, .74);
-  // narrow screens: the drawing is twice the screen wide, so the camera pans from the receipt to the flow as the chips leave,
-  // and the flow steps back behind the phone instead of sliding under it
-  const narrow = matchMedia('(max-width: 900px)').matches;
   const pan = () => { const W = host.clientWidth, H = q('.sf-stage').clientHeight, s = Math.min(2 * W / 1600, H / 900);
     const right = -.1 * W + (2 * W - 1600 * s) / 2 + 1350 * s; return Math.min(0, W - 14 - right); };
-  if (narrow) tl.to(q('.sf-svg'), { x: pan, duration: .2, ease: 'power2.inOut' }, .38).to(q('.sf-svg'), { opacity: .28, duration: .1 }, .74);
-  else tl.to(q('.sf-svg'), { x: '-14%', scale: .9, transformOrigin: '50% 50%', duration: .14, ease: 'power2.inOut' }, .74);
-  tl.to({}, { duration: .1 }, .9);
+  const build = (narrow) => {
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+    tl.fromTo('.sf-cap-1', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .04 }, .02).to('.sf-cap-1', { opacity: 0, y: -24, duration: .04 }, .4)
+      .fromTo(q('.sf-receipt'), { x: -120, y: 60, rotation: -6, transformOrigin: '50% 50%' }, { x: 0, y: 0, rotation: -2, duration: .08, ease: 'power2.out' }, 0)
+      .to(q('.sf-beam'), { opacity: 1, duration: .01 }, .08)
+      .fromTo(q('.sf-beam'), { attr: { y: RY + 60 } }, { attr: { y: RY + 118 + ITEMS.length * ROW - 40 }, duration: .22 }, .08)
+      .to(q('.sf-beam'), { opacity: 0, duration: .02 }, .3);
+    rows.forEach((r, i) => tl.to(r.querySelector('.sf-hl'), { opacity: .35, duration: .015 }, .1 + i * .026));
+    // chips leave the rows and stack into the total bar
+    chips.forEach((c) => {
+      const i = +c.dataset.i, it = sorted.find((s) => s.i === i), k = sorted.indexOf(it);
+      tl.set(c, { opacity: 1, attr: { x: RX + 320, y: rowY(i) + 4, width: 14, height: 30 } }, .34 + k * .012)
+        .to(c, { attr: { x: X0, y: it.y, width: 22, height: it.h }, duration: .09, ease: 'power3.inOut' }, .34 + k * .012);
+    });
+    tl.to(q('.sf-receipt'), { opacity: .35, x: -40, duration: .08 }, .42)
+      .to(q('.sf-total'), { opacity: 1, duration: .03 }, .5)
+      .to(q('.sf-grow'), { attr: { width: X1 - X0 + 20 }, duration: .16, ease: 'power2.inOut' }, .5)
+      .to(qa('.sf-node'), { opacity: 1, duration: .03, stagger: .015 }, .6)
+      .fromTo('.sf-cap-2', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .04 }, .66)
+      .fromTo(q('.sf-phone'), { xPercent: 120, rotation: 8, opacity: 0 }, { xPercent: 0, rotation: -3, opacity: 1, duration: .14, ease: 'power3.out' }, .74);
+    if (narrow) tl.to(q('.sf-svg'), { x: pan, duration: .2, ease: 'power2.inOut' }, .38).to(q('.sf-svg'), { opacity: .28, duration: .1 }, .74);
+    else tl.to(q('.sf-svg'), { x: '-14%', scale: .9, transformOrigin: '50% 50%', duration: .14, ease: 'power2.inOut' }, .74);
+    tl.to({}, { duration: .1 }, .9);
+    return tl;
+  };
 
-  if (reduce) { tl.progress(1); return; }
-  ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', scrub: .5, animation: tl, invalidateOnRefresh: true });
+  if (reduce) { build(matchMedia('(max-width: 900px)').matches).progress(1); return; }
+  gsap.matchMedia().add({ narrow: '(max-width: 900px)', wide: '(min-width: 901px)' }, (ctx) => {
+    const tl = build(ctx.conditions.narrow);
+    ScrollTrigger.create({ trigger: host, start: 'top top', end: 'bottom bottom', scrub: .5, animation: tl, invalidateOnRefresh: true });
+  });
   ScrollTrigger.create({ trigger: host, start: 'top 80px', end: 'bottom top', toggleClass: { targets: document.body, className: 'sf-active' } });
 })();

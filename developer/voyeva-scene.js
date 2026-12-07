@@ -134,7 +134,9 @@ function init() {
     vertexShader: `out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
     fragmentShader: WORLD_FRAG,
   });
-  const worldRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
+  const gl2 = renderer.getContext();
+  const hasHalf = !!(gl2 && (gl2.getExtension('EXT_color_buffer_half_float') || gl2.getExtension('EXT_color_buffer_float')));
+  const worldRT = new THREE.WebGLRenderTarget(4, 4, { type: hasHalf ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer: false });
   const worldScene = new THREE.Scene(); const worldQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), worldMat); worldQuad.frustumCulled = false; worldScene.add(worldQuad);
   const blitMat = new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false, uniforms: { tWorld: { value: worldRT.texture }, uMap: { value: 0 }, uTexel: { value: new THREE.Vector2(1, 1) }, uScale: { value: new THREE.Vector2(1, 1) } },
@@ -178,11 +180,15 @@ function init() {
   const hemi = new THREE.HemisphereLight(0x9cc4ff, 0xe8edf4, .7); scene.add(hemi);
   scene.environment = (() => {
     const pm = new THREE.PMREMGenerator(renderer), env = new THREE.Scene();
-    env.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
+    const envGeo = new THREE.SphereGeometry(10, 32, 16);
+    const envMat = new THREE.ShaderMaterial({ side: THREE.BackSide,
       vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader: `varying vec3 vD; void main(){ float y = vD.y; vec3 sky = mix(vec3(.55,.72,.98), vec3(.2,.38,.8), clamp(y,0.,1.));
-        vec3 deck = vec3(1.05,1.06,1.1) * (.85 + .15 * smoothstep(-.05,-.6,y)); gl_FragColor = vec4(y > -.02 ? sky : deck, 1.); }` })));
-    return pm.fromScene(env, 0.02).texture;
+        vec3 deck = vec3(1.05,1.06,1.1) * (.85 + .15 * smoothstep(-.05,-.6,y)); gl_FragColor = vec4(y > -.02 ? sky : deck, 1.); }` });
+    env.add(new THREE.Mesh(envGeo, envMat));
+    const tex = pm.fromScene(env, 0.02).texture;
+    envGeo.dispose(); envMat.dispose(); pm.dispose();
+    return tex;
   })();
   // contrails: two soft additive cones behind the engines
   const trailMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uOpacity: { value: 1 } },
@@ -297,6 +303,7 @@ function init() {
     const aw = Math.max(2, Math.round(W * DPR * rtMax)), ah = Math.max(2, Math.round(H * DPR * rtMax));
     if (worldRT.width < aw || worldRT.height < ah) worldRT.setSize(Math.max(aw, worldRT.width), Math.max(ah, worldRT.height));   // only ever grows: the iOS toolbar resizing the stage never reallocates
     setRt();
+    routeSvg.setAttribute('width', W); routeSvg.setAttribute('height', H); routeSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     worldMat.uniforms.uSteps.value = LADDER[lvl][1];
     lines.forEach((l) => [l.glow, l.core].forEach((m) => m.material.uniforms.uRes.value.set(W, H)));
     const prev = fanC.style.transform; fanC.style.transform = 'none';
@@ -434,33 +441,37 @@ function init() {
     const camDir = tmp.copy(camera.position).normalize();
     const lineK = span(Math.log(d), Math.log(60), Math.log(400));
     const wScale = viewOffset ? 1 : 1;
-    mainLine.core.material.uniforms.uDraw.value = mainLine.glow.material.uniforms.uDraw.value = clamp(f);
-    for (const L of lines) {
-      const k = L === mainLine ? 1 : span(p, lerp(.3, .52, L.start), lerp(.3, .52, L.end));
-      if (L !== mainLine) { L.core.material.uniforms.uDraw.value = L.glow.material.uniforms.uDraw.value = k; }
-      const fade = L === mainLine ? lineK : lineK * (1 - easeIO(span(p, .6, .68)));
-      L.core.material.uniforms.uOpacity.value = fade; L.glow.material.uniforms.uOpacity.value = .55 * fade * (1 - span(p, .62, .7));
-      [L.core, L.glow].forEach((m) => { m.material.uniforms.uCamDir.value.copy(camDir); m.material.uniforms.uWidth.value = (m === L.glow ? L.width * 2.5 : L.width) * wScale; m.visible = fade > .002; });
+    const globeActive = p < .795;
+    if (globeActive) {
+      mainLine.core.material.uniforms.uDraw.value = mainLine.glow.material.uniforms.uDraw.value = clamp(f);
+      for (const L of lines) {
+        const k = L === mainLine ? 1 : span(p, lerp(.3, .52, L.start), lerp(.3, .52, L.end));
+        if (L !== mainLine) { L.core.material.uniforms.uDraw.value = L.glow.material.uniforms.uDraw.value = k; }
+        const fade = L === mainLine ? lineK : lineK * (1 - easeIO(span(p, .6, .68)));
+        L.core.material.uniforms.uOpacity.value = fade; L.glow.material.uniforms.uOpacity.value = .55 * fade * (1 - span(p, .62, .7));
+        [L.core, L.glow].forEach((m) => { m.material.uniforms.uCamDir.value.copy(camDir); m.material.uniforms.uWidth.value = (m === L.glow ? L.width * 2.5 : L.width) * wScale; m.visible = fade > .002; });
+      }
+      const svgOn = p >= .62;
+      if (svgOn) { mainLine.core.visible = mainLine.glow.visible = false; }
+      S(routeSvg, 'display', svgOn && p < .79 ? '' : 'none');
+      if (svgOn && p < .79) {
+        const pts = [], q = [0, 0], N = 240, rr = R / camera.position.length(), cd = camera.position.clone().normalize();
+        for (let i = 0; i <= N; i++) { const a = Math.min(f, i / N * f); const P = main(a).multiplyScalar(R + 12);
+          if (mercK < .5 && P.clone().normalize().dot(cd) < rr) continue; toScreen(P, q); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+        toScreen(pl, q); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+        const lw = lerp(3.4, .0127 * scr.w, span(p, .7, .78));
+        routeCore.setAttribute('points', pts.join(' ')); routeGlow.setAttribute('points', pts.join(' '));
+        routeCore.setAttribute('stroke-width', lw); routeGlow.setAttribute('stroke-width', lw * 2.5);
+        routeGlow.setAttribute('stroke-opacity', (.55 * (1 - span(p, .62, .7))).toFixed(3));
+      }
+      const stopVis = lineK * (1 - span(p, .58, .64));
+      STOPS.forEach((st) => { const vis = stopVis * span(p, st.at, st.at + .02) * (st.P.clone().normalize().dot(camDir) > R / camera.position.length() + .02 ? 1 : 0);
+        S(st.el, 'opacity', vis.toFixed(3)); if (vis <= 0) return;
+        const v = st.P.clone().project(camera); S(st.el, 'transform', `translate(${((v.x * .5 + .5) * W).toFixed(1)}px, ${((-v.y * .5 + .5) * H).toFixed(1)}px)`); });
+      cities.forEach((s) => { s.material.opacity = lineK * (1 - span(p, .6, .68)) * (s.position.clone().normalize().dot(camDir) > R / camera.position.length() ? 1 : 0); s.visible = s.material.opacity > 0; });
+    } else {
+      S(routeSvg, 'display', 'none');
     }
-    const svgOn = p >= .62;
-    if (svgOn) { mainLine.core.visible = mainLine.glow.visible = false; }
-    S(routeSvg, 'display', svgOn && p < .79 ? '' : 'none');
-    if (svgOn && p < .79) {
-      routeSvg.setAttribute('width', W); routeSvg.setAttribute('height', H); routeSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const pts = [], q = [0, 0], N = 240, rr = R / camera.position.length(), cd = camera.position.clone().normalize();
-      for (let i = 0; i <= N; i++) { const a = Math.min(f, i / N * f); const P = main(a).multiplyScalar(R + 12);
-        if (mercK < .5 && P.clone().normalize().dot(cd) < rr) continue; toScreen(P, q); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
-      toScreen(pl, q); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
-      const lw = lerp(3.4, .0127 * scr.w, span(p, .7, .78));
-      routeCore.setAttribute('points', pts.join(' ')); routeGlow.setAttribute('points', pts.join(' '));
-      routeCore.setAttribute('stroke-width', lw); routeGlow.setAttribute('stroke-width', lw * 2.5);
-      routeGlow.setAttribute('stroke-opacity', (.55 * (1 - span(p, .62, .7))).toFixed(3));
-    }
-    const stopVis = lineK * (1 - span(p, .58, .64));
-    STOPS.forEach((st) => { const vis = stopVis * span(p, st.at, st.at + .02) * (st.P.clone().normalize().dot(camDir) > R / camera.position.length() + .02 ? 1 : 0);
-      S(st.el, 'opacity', vis.toFixed(3)); if (vis <= 0) return;
-      const v = st.P.clone().project(camera); S(st.el, 'transform', `translate(${((v.x * .5 + .5) * W).toFixed(1)}px, ${((-v.y * .5 + .5) * H).toFixed(1)}px)`); });
-    cities.forEach((s) => { s.material.opacity = lineK * (1 - span(p, .6, .68)) * (s.position.clone().normalize().dot(camDir) > R / camera.position.length() ? 1 : 0); s.visible = s.material.opacity > 0; });
 
     // keep the globe until the recording clip really has a frame on screen (iOS decodes late): never a see-through phone
     const handOk = handDrawn >= 0, recOk = videoArmed && video.readyState >= 2 && !video.seeking && (recPainted || video.currentTime > armT + .1);
@@ -498,7 +509,9 @@ function init() {
       S(fanL, 'transform', side(sl, -1)); S(fanR, 'transform', side(sr, 1));
       S(fanL, 'opacity', span(p, .788, .82)); S(fanR, 'opacity', span(p, .796, .83));
       S(endCard, 'opacity', span(p, .74, .79));
-      S(endText, 'opacity', span(p, .79, .85)); S(endText, 'transform', `translateY(${(1 - span(p, .79, .85)) * 40}px)`);
+      const endOp = span(p, .79, .85);
+      S(endText, 'opacity', endOp); S(endText, 'transform', `translateY(${(1 - endOp) * 40}px)`);
+      S(endText, 'pointerEvents', endOp > .25 ? 'auto' : 'none');
     }
     if (p > .55 && !videoPrimed) { videoPrimed = true; primeVideo(); }
     if (p > .3) loadHand();
@@ -582,7 +595,9 @@ function makeNoise3D(N, done) {
   const fill = (d) => { t.image.data = d; t.needsUpdate = true; done && done(); };
   try {
     const src = `const noiseData = ${noiseData.toString()}; onmessage = (e) => { const d = noiseData(e.data); postMessage(d, [d.buffer]); };`;
-    const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const w = new Worker(url);
+    URL.revokeObjectURL(url);
     w.onmessage = (e) => { fill(e.data); w.terminate(); }; w.onerror = () => setTimeout(() => fill(noiseData(N))); w.postMessage(N);
   } catch (e) { setTimeout(() => fill(noiseData(N))); }
   return t;

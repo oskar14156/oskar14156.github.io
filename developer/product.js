@@ -4,9 +4,12 @@
   const body = document.body;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const resolved = () => root.dataset.theme || (media.matches ? 'dark' : 'light');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const sync = () => {
-    body.dataset.themeResolved = resolved();
-    document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === resolved())));
+    const t = resolved();
+    body.dataset.themeResolved = t;
+    document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0b100e' : '#f4f3ec');
   };
   document.querySelectorAll('[data-set-theme]').forEach((b) => b.addEventListener('click', () => {
     root.dataset.theme = b.dataset.setTheme;
@@ -16,10 +19,26 @@
   media.addEventListener('change', sync);
   sync();
 
+  window.pfScrollTo = (target) => {
+    if (!target) return;
+    const off = -76;
+    if (window.pfLenis) window.pfLenis.scrollTo(target, { offset: off, duration: 1.4 });
+    else window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY + off), behavior: 'smooth' });
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (ev) => {
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    ev.preventDefault();
+    window.pfScrollTo(target);
+  }));
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger || location.search.includes('static')) return;
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) {
     const lenis = new Lenis({ lerp: .11 });
+    window.pfLenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -54,7 +73,7 @@
 (function () {
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.pp-big-frame').forEach((f) => {
-    gsap.fromTo(f.querySelectorAll('img'), { objectPosition: '50% 6%', scale: 1.08 }, { objectPosition: '50% 94%', scale: 1, ease: 'none',
+    gsap.fromTo(f.querySelectorAll('img'), { yPercent: -1.5, scale: 1.06 }, { yPercent: -14, scale: 1, ease: 'none',
       scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 })();

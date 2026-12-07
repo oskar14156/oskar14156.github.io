@@ -19,15 +19,28 @@
     if (bar) bar.style.transform = 'scaleX(' + ((i + 1) / steps.length) + ')';
     if (url) url.textContent = 'appreleaser.local/' + (paths[i] || '');
   };
+  let mids = [];
+  const measure = () => {
+    mids = steps.map((s) => {
+      const r = s.getBoundingClientRect();
+      return r.top + window.scrollY + r.height / 2;
+    });
+  };
   const pick = () => {
-    const mid = window.innerHeight / 2;
+    if (!mids.length) measure();
+    const mid = window.scrollY + window.innerHeight / 2;
     let best = 0, dist = Infinity;
-    steps.forEach((s, n) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < dist) { dist = d; best = n; } });
+    for (let n = 0; n < mids.length; n++) {
+      const d = Math.abs(mids[n] - mid);
+      if (d < dist) { dist = d; best = n; }
+    }
     show(best);
   };
   let ticking = false;
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); } }, { passive: true });
-  window.addEventListener('resize', pick);
+  window.addEventListener('resize', () => { measure(); pick(); }, { passive: true });
+  window.addEventListener('load', () => { measure(); pick(); });
+  measure();
   pick();
 
   // The hero window tilts up out of the page, like Shopify's product shots.

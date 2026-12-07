@@ -554,7 +554,12 @@
       vid = { w: ScrubWC.makeWC(buf, () => {}, vidOff), m, n: ix.n, on: false };
     } catch (e) { vidOff(); } };
     if (m) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '250% 0px' }).observe(host);
-    addEventListener('resize', () => { if (vid && host.clientWidth / innerHeight >= 0.8) vidOff(); }, { passive: true });   // turned to landscape: the portrait video would not fit
+    addEventListener('resize', () => {
+      if (host.clientWidth / innerHeight >= 0.8) {
+        if (vid) vidOff();
+        svgs.forEach((sv) => { if (sv.getAttribute('viewBox') !== '0 0 1600 900') sv.setAttribute('viewBox', '0 0 1600 900'); });
+      }
+    }, { passive: true });   // turned to landscape: the portrait video or crop would not fit
   }
 
   if (!reduce) {
