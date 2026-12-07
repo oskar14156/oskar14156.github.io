@@ -29,14 +29,15 @@
   <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/mv/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/mv/montevier.css?v=1">
 </head>
-<body class="developer-page pf pp home">
+<body class="developer-page pf pp home mv-intro">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="pf-header is-solid show-name" id="pf-header">
     <a class="pf-brand" href="/" aria-label="MONTEVIER, home">
-      <span class="brand-mark mv-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M9 49V15L32 46L55 15V49" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M17 49V28L32 47L47 28V49" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-      <span class="pf-brand-name">MONTEVIER</span>
+      <span class="pf-brand-name mv-brand" id="header-wordmark-target">MONTEVIER</span>
     </a>
     <nav class="pf-nav" aria-label="Main navigation">
       <a class="pf-nav-link" href="#apps">Apps</a>
@@ -51,6 +52,19 @@
   </header>
 
   <main id="main">
+    <section class="fluid-scroll" id="experience" aria-label="MONTEVIER">
+      <div class="fluid-stage" id="fluid-stage">
+        <canvas class="fluid-canvas" id="fluid-canvas" aria-hidden="true"></canvas>
+        <div class="fluid-brand" id="fluid-brand">
+          <span class="fluid-wordmark-measure" id="wordmark-measure" aria-hidden="true">MONTEVIER</span>
+          <a class="fluid-wordmark" id="montevier-wordmark" href="#experience" aria-label="MONTEVIER — back to the beginning">MONTEVIER</a>
+        </div>
+        <div class="fluid-bottomline" aria-hidden="true">
+          <span>Independent app studio</span>
+          <span class="fluid-scroll-cue">Scroll to discover <span>↓</span></span>
+        </div>
+      </div>
+    </section>
     <section class="home-hero pp-hero" aria-labelledby="home-title">
       <div class="pp-hero-grid site-container">
         <div class="pp-hero-text">
@@ -126,5 +140,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="/developer/product.js?v=20"></script>
   <script src="/developer/menu.js?v=5"></script>
+  <script src="/mv/fluid.js?v=1"></script>
+  <script src="/mv/wordmark.js?v=1"></script>
 </body>
 </html>

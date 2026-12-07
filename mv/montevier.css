@@ -1,0 +1,83 @@
+/* MONTEVIER wordmark and the ink intro on the home page.
+   Ported from cloudflare-web (src/styles/fluid-home.css); the font is Bodoni Moda (SIL OFL, mv/fonts/OFL.txt),
+   served from this site, not from Google. */
+
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url(/mv/fonts/bodoni-moda-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url(/mv/fonts/bodoni-moda-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root { --mv-paper: #f6f5f0; --mv-ink: #111110; --mv-gutter: clamp(22px, 4vw, 78px); }
+
+/* The header wordmark (every MONTEVIER page). */
+.pf-brand .pf-brand-name.mv-brand {
+  font: 400 clamp(18px, 1.55vw, 24px)/1.2 "Bodoni Moda Variable", Didot, Georgia, serif;
+  letter-spacing: .052em; opacity: 1; text-transform: none;
+}
+@media (max-width: 480px) { .pf-header.has-menu .pf-brand-name.mv-brand { display: inline-block; font-size: 20px; } }
+
+/* ---- Home intro ---- */
+.mv-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+.fluid-scroll { position: relative; height: 201svh; }
+.fluid-stage { position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; isolation: isolate; background: var(--mv-paper); }
+.fluid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+.fluid-brand { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.fluid-wordmark, .fluid-wordmark-measure {
+  grid-area: 1/1; display: block; white-space: nowrap;
+  font: 400 clamp(27px, 10.8vw, 207px)/1.2 "Bodoni Moda Variable", Didot, Georgia, serif;
+  letter-spacing: .052em; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+.fluid-wordmark-measure { visibility: hidden; }
+.fluid-wordmark { position: relative; text-decoration: none; pointer-events: auto; }
+.fluid-brand .fluid-wordmark { color: #fff; mix-blend-mode: difference; }
+.fluid-wordmark.wordmark-in-flight {
+  position: fixed; top: 0; left: 0; z-index: 105; width: max-content; margin: 0;
+  color: #fff; mix-blend-mode: difference; transform-origin: top left; will-change: transform;
+}
+.pf-menu-open .fluid-wordmark.wordmark-in-flight { visibility: hidden; }
+.fluid-bottomline {
+  position: absolute; left: var(--mv-gutter); right: var(--mv-gutter); bottom: clamp(23px, 3.2vw, 46px); z-index: 3;
+  display: flex; justify-content: space-between; gap: 22px; align-items: center;
+  font: 650 9px/1.5 "Geist", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  color: #fff; mix-blend-mode: difference; pointer-events: none;
+}
+.fluid-scroll-cue { display: flex; align-items: center; gap: 16px; }
+.fluid-scroll-cue span { font-size: 18px; font-weight: 400; line-height: 1; }
+
+/* While the intro plays, the header is see-through and shows only the menu button;
+   it turns solid when the wordmark docks (wordmark.js sets .home-header-scrolled). */
+body.mv-intro .pf-header { transition: background-color .3s ease; }
+body.mv-intro .pf-header:not(.home-header-scrolled) {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #fff; mix-blend-mode: difference;
+}
+body.mv-intro .pf-header .pf-nav { transition: opacity .35s ease; }
+body.mv-intro .pf-header:not(.home-header-scrolled) .pf-nav { opacity: 0; pointer-events: none; }
+body.mv-intro .pf-brand-name.mv-brand { opacity: 0; }
+
+@media (max-width: 680px) {
+  .fluid-scroll { height: 190svh; }
+  .fluid-brand { padding-inline: 10px; }
+  .fluid-wordmark, .fluid-wordmark-measure { font-size: 10.75vw; letter-spacing: .031em; }
+  .fluid-bottomline { left: 22px; right: 22px; bottom: 22px; font-size: 8px; }
+  .fluid-scroll-cue { gap: 9px; }
+}
+@media (max-width: 410px) { .fluid-wordmark, .fluid-wordmark-measure { font-size: 10.2vw; } }
+@media (prefers-reduced-motion: reduce) {
+  .fluid-scroll { height: 100svh; }
+  .fluid-scroll-cue { display: none; }
+  body.mv-intro .pf-brand-name.mv-brand { opacity: 1; }
+  body.mv-intro .pf-header:not(.home-header-scrolled) .pf-nav { opacity: 1; pointer-events: auto; }
+}
