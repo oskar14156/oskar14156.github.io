@@ -162,7 +162,7 @@ function init() {
   /* ---------- the plane ---------- */
   const planeG = new THREE.Group(); scene.add(planeG);
   const model = new THREE.Group(); model.scale.setScalar(0.001); planeG.add(model);
-  const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+  const draco = new DRACOLoader(); draco.setDecoderPath('/vendor/three/addons/libs/draco/gltf/');
   const gl = new GLTFLoader(); gl.setDRACOLoader(draco);
   let planeReady = false;
   afterLoad(() => gl.load('/developer/models/a350-voyeva.glb?v=2', (g) => {

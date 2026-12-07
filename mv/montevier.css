@@ -81,3 +81,14 @@ body.mv-intro .pf-brand-name.mv-brand { opacity: 0; }
   body.mv-intro .pf-brand-name.mv-brand { opacity: 1; }
   body.mv-intro .pf-header:not(.home-header-scrolled) .pf-nav { opacity: 1; pointer-events: auto; }
 }
+
+/* Contact addresses under the closing section of the home page. */
+.mv-contact-lines {
+  display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 14px 56px;
+  margin: clamp(40px, 6vw, 72px) 0 0; padding-top: 26px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.mv-contact-lines dt { font: 600 11px/1.4 "Geist Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 6px; }
+.mv-contact-lines dd { margin: 0; font-size: 16px; }
+.mv-contact-lines a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.mv-contact-lines a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .mv-contact-lines { grid-template-columns: 1fr; gap: 18px; } }

@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /hello-world.html
+Allow: /
 
 Sitemap: https://montevier.com/sitemap.xml

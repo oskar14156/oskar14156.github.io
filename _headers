@@ -31,6 +31,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Fonts and the Draco decoder (vendor/, mv/fonts/) never change under the same name: 30 days.
+/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/*.wasm
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 # CSS and JS: most links carry ?v=N, but styles.css on the app pages does not, so keep it short.
 /*.css
   ! Cache-Control

@@ -16,9 +16,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/vendor/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/vendor/fonts/geist.css?v=1" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=2">
   <link rel="stylesheet" href="/developer/portfolio.css?v=75">
   <link rel="stylesheet" href="/developer/product.css?v=20">
@@ -26,11 +25,12 @@
   <script>(function(){var t=null;try{t=localStorage.getItem('pf-theme')}catch(e){}var q=location.search.match(/theme=(light|dark)/);if(q)t=q[1];if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;})();</script>
   <script data-goatcounter="https://oskarpolster.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <link rel="icon" href="/montevier-icon.svg" type="image/svg+xml">
-  <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/mv/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/mv/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/mv/apple-touch-icon.png">
   <link rel="preload" href="/mv/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/mv/montevier.css?v=1">
+  <link rel="stylesheet" href="/mv/montevier.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MONTEVIER","url":"https://montevier.com/","logo":"https://montevier.com/mv/icon-192.png","email":"contact@montevier.com","description":"Independent app studio in Lower Austria that designs and builds mobile apps for iPhone and Android.","address":{"@type":"PostalAddress","addressLocality":"Grafenberg","postalCode":"3730","addressCountry":"AT"},"founder":{"@type":"Person","name":"Oskar Polster","url":"https://oskarpolster.montevier.com/"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@montevier.com"},{"@type":"ContactPoint","contactType":"general","email":"contact@montevier.com"}],"sameAs":["https://play.google.com/store/apps/developer?id=Oskar+Polster"]}</script>
 </head>
 <body class="developer-page pf pp home mv-intro">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -123,6 +123,11 @@
                 <h2 id="contact-title">How they are built.</h2>
         <p>Native modules in Swift and Kotlin, Expo and EAS, Firebase, release tooling. The case studies show each app in depth.</p>
         <a class="contact-mail" href="https://oskarpolster.montevier.com/#work">Read the case studies <span aria-hidden="true">→</span></a>
+        <dl class="mv-contact-lines">
+          <div><dt>Help with an app</dt><dd><a href="mailto:support@montevier.com">support@montevier.com</a></dd></div>
+          <div><dt>Everything else</dt><dd><a href="mailto:contact@montevier.com">contact@montevier.com</a></dd></div>
+          <div><dt>Privacy requests</dt><dd><a href="mailto:privacy@montevier.com">privacy@montevier.com</a></dd></div>
+        </dl>
       </div>
     </section>
   </main>
@@ -135,9 +140,9 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="/vendor/lenis/lenis.min.js"></script>
   <script src="/developer/product.js?v=20"></script>
   <script src="/developer/menu.js?v=5"></script>
   <script src="/mv/fluid.js?v=1"></script>
