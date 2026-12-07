@@ -37,8 +37,7 @@ function initializeFluid(stage2, track2, canvas2) {
     activeCanvas.style.display = "none";
   }
   const cue = stage2.querySelector(".fluid-scroll-cue");
-  // montevier.com: when the page below is dark (dark theme), the ink stays and hands over
-  // black-to-black; on the light theme it fades back to paper, as in the original.
+  // nextIsDark is kept for reference; the hand-over is ink-to-ink on both themes (see apply).
   let nextIsDark = false;
   const readTheme = () => {
     const m = getComputedStyle(document.body).backgroundColor.match(/\d+(\.\d+)?/g);
@@ -51,9 +50,9 @@ function initializeFluid(stage2, track2, canvas2) {
   const apply = (value) => {
     draw(value, pointerX, pointerY, pointerInfluence);
     if (cue) cue.style.opacity = String(Math.max(0, 1 - value * 12));
-    // Dark theme: once the ink covers the screen, the paper behind it becomes the page colour,
-    // so the fade below hands over ink-black to page-black without a visible edge.
-    stage2.style.backgroundColor = nextIsDark && value > 0.6 ? "var(--bg)" : "";
+    // Once the ink covers the screen, the paper behind it turns ink as well, so the fade below
+    // hands over to the ink section that follows (both themes) without flashing back to paper.
+    stage2.style.backgroundColor = value > 0.6 ? "var(--mv-ink)" : "";
     const fade = Math.min(1, Math.max(0, (value - 0.79) / 0.17));
     activeCanvas.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
   };
@@ -393,7 +392,7 @@ function createCanvas2DRenderer(canvas2) {
       ctx.lineTo(x, line + offset(x));
     }
     ctx.closePath();
-    ctx.fillStyle = "#111110";
+    ctx.fillStyle = "#0b0b0b";
     ctx.fill();
     ctx.beginPath();
     for (let x = 0; x <= width; x += 4) {
