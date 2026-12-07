@@ -4,6 +4,8 @@
   //   oskarpolster.montevier.com -> the personal portfolio (/developer/) at its root
   // GitHub Pages (oskar14156.github.io) keeps serving the same files; the app legal
   // links in App Store Connect and Google Play still point there.
+  // Deploy with: node cloudflare/update-media-sizes.mjs && npx wrangler deploy
+  // (the same two commands are the deploy command in Cloudflare's GitHub build settings).
   "name": "oskar14156-site",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
@@ -17,7 +19,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Only the bare root needs the worker (to pick the page by host); everything else is a plain file.
-    "run_worker_first": ["/", "/index.html"]
+    // The worker runs only for the bare root (to pick the page by host) and for the videos
+    // (Range support); everything else is a plain file with the headers from /_headers.
+    "run_worker_first": ["/", "/index.html", "/developer/media/*.mp4"]
   }
 }

@@ -1,0 +1,45 @@
+# Cloudflare response headers for the static files (GitHub Pages ignores this file).
+# Responses made by cloudflare/worker.js (the bare root and the videos) set their own headers there.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# Images, 3D models and other binary media: a week, then revalidate in the background.
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.glb
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.bin
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# CSS and JS: most links carry ?v=N, but styles.css on the app pages does not, so keep it short.
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=14400, stale-while-revalidate=86400
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=14400, stale-while-revalidate=86400
+
+# App link files must be JSON for iOS and Android to accept them.
+/.well-known/apple-app-site-association
+  ! Content-Type
+  Content-Type: application/json
