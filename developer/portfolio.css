@@ -60,6 +60,7 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }   /* the s
 .pf-header.on-dark.is-solid { background: #111916; }   /* opaque: iPhone Safari tints the status bar only from an opaque fixed header */
 .pf-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
 .pf-brand .brand-mark { background: var(--text); color: var(--bg); }
+.brand-mark.mv-mark svg { width: 62%; height: 62%; display: block; }
 .pf-header.on-dark .pf-brand .brand-mark { background: #fffef9; color: #111916; }
 .pf-brand-name { font-size: 12px; font-weight: 800; letter-spacing: .14em; opacity: 0; transition: opacity .3s ease; }
 .pf-header.show-name .pf-brand-name { opacity: 1; }

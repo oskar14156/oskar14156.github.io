@@ -5,6 +5,12 @@
   const apps = [['voyeva', 'Voyeva', 'Travel'], ['novus', 'Novus', 'Training'], ['stub', 'Stub', 'Receipts'],
     ['unscroll', 'Unscroll', 'Screen time'], ['riseproof', 'RiseProof', 'Alarm'], ['vbg', 'Video Background Remover', 'Video']];
   const here = location.pathname;
+  // The portfolio (personal, for job applications) keeps its own menu; every other page is the
+  // MONTEVIER company site, whose app links go to the product pages.
+  const portfolio = here.startsWith('/developer/') || location.hostname.startsWith('oskarpolster.');
+  const company = { voyeva: '/voyeva/', novus: '/novus/', stub: '/stub/', unscroll: '/unscroll/', riseproof: '/riseproof/', vbg: '/ai-video-background-remover/' };
+  const appHref = (s) => portfolio ? `/developer/${s}/` : company[s];
+  const founder = 'https://oskarpolster.montevier.com/';
   const btn = document.createElement('button');
   header.classList.add('has-menu');
   btn.type = 'button'; btn.className = 'pf-menu-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pf-menu'); btn.setAttribute('aria-label', 'Menu');
@@ -17,17 +23,23 @@
   <nav class="pf-menu-panel" aria-label="Site menu" data-lenis-prevent>
     <button type="button" class="pf-menu-close" data-close aria-label="Close menu">Close</button>
     <p class="pf-menu-group">Apps</p>
-    <ul class="pf-menu-apps">${apps.map(([s, n, k]) => `<li><a href="/developer/${s}/"${here.startsWith('/developer/' + s + '/') ? ' aria-current="page"' : ''}><img src="/developer/shots/icons/${s}.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span>${n}</span><small>${k}</small></a></li>`).join('')}</ul>
+    <ul class="pf-menu-apps">${apps.map(([s, n, k]) => `<li><a href="${appHref(s)}"${here.startsWith(appHref(s)) ? ' aria-current="page"' : ''}><img src="/developer/shots/icons/${s}.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span>${n}</span><small>${k}</small></a></li>`).join('')}</ul>
     <p class="pf-menu-group">Tooling</p>
     <ul class="pf-menu-links"><li><a href="/developer/appreleaser/"${here.startsWith('/developer/appreleaser') ? ' aria-current="page"' : ''}>AppReleaser</a></li></ul>
-    <p class="pf-menu-group">Portfolio</p>
+    ${portfolio ? `<p class="pf-menu-group">Portfolio</p>
     <ul class="pf-menu-links">
       <li><a href="/developer/#work">All apps</a></li><li><a href="/developer/#path">How I got here</a></li>
       <li><a href="/developer/#practice">How I ship</a></li><li><a href="/developer/#tools">Side projects</a></li>
       <li><a href="/developer/#colophon">Built with</a></li><li><a href="/developer/#contact">Contact</a></li>
+      <li><a href="https://montevier.com/">MONTEVIER</a></li>
+    </ul>` : `<p class="pf-menu-group">MONTEVIER</p>
+    <ul class="pf-menu-links">
+      <li><a href="/#apps">All apps</a></li><li><a href="/#tools">Small tools</a></li>
+      <li><a href="${founder}#work">Case studies</a></li><li><a href="${founder}">Founder</a></li>
+      <li><a href="mailto:contact@montevier.com">Contact</a></li><li><a href="/impressum/">Impressum</a></li>
       <li><a href="/">Home</a></li>
-    </ul>
-    <p class="pf-menu-foot"><a href="https://play.google.com/store/apps/developer?id=Oskar+Polster" target="_blank" rel="noopener noreferrer">Google Play ↗</a> · <a href="https://github.com/oskar14156" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    </ul>`}
+    <p class="pf-menu-foot"><a href="https://play.google.com/store/apps/developer?id=Oskar+Polster" target="_blank" rel="noopener noreferrer">Google Play ↗</a>${portfolio ? ' · <a href="https://github.com/oskar14156" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' : ''}</p>
   </nav>`;
   document.body.appendChild(menu);
 
