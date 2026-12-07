@@ -1,0 +1,18 @@
+{
+  // Cloudflare Worker that serves this repo as a static site.
+  //   montevier.com              -> the apps home page (index.html) and all app legal pages
+  //   oskarpolster.montevier.com -> the personal portfolio (/developer/) at its root
+  // GitHub Pages (oskar14156.github.io) keeps serving the same files; the app legal
+  // links in App Store Connect and Google Play still point there.
+  "name": "oskar14156-site",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the bare root needs the worker (to pick the page by host); everything else is a plain file.
+    "run_worker_first": ["/", "/index.html"]
+  }
+}

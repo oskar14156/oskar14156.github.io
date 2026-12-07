@@ -1,0 +1,13 @@
+# Files Cloudflare must not publish as part of the site
+.git
+.claude
+.wrangler
+node_modules
+wrangler.jsonc
+cloudflare
+README.md
+# Local drafts that are not committed
+aula
+overa
+shottrace
+developer/v2
