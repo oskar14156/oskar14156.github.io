@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support, Datenschutz und rechtliche Informationen zu Audio Repair für Android.">
+  <title>Audio Repair — Support &amp; Rechtliches</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt springen</a>
+  <header>
+    <a class="brand" href="index.html">AUDIO REPAIR</a>
+    <nav aria-label="Hauptnavigation">
+      <a aria-current="page" href="index.html">Support</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a><a href="deletion.html">Daten löschen</a><a href="imprint.html">Impressum</a>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <span class="eyebrow">Offizieller App-Support</span>
+      <h1>Deine Aufnahme steckt vielleicht noch in der Datei.</h1>
+      <p>Support, Datenschutzinformationen und rechtliche Dokumente zu Audio Repair für Android.</p>
+    </section>
+    <section class="grid" aria-label="Support-Optionen">
+      <div class="card"><span class="pill">Support</span><h2>Hilfe nötig?</h2><p>Nenne dein Handymodell, die Android-Version, die Audio-Repair-Version, die App oder das Gerät, mit dem aufgenommen wurde, und die ungefähre Dateigröße. Sende bitte niemals Passwörter oder Zahlungsdaten per E-Mail.</p><a class="button" href="mailto:oskarpolster.business@gmail.com?subject=Audio%20Repair%20Support">Support schreiben</a></div>
+      <div class="card"><span class="pill">Grenzen</span><h2>Was reparierbar ist</h2><p>Abgebrochene Aufnahmen in M4A, 3GP, WAV, AIFF, MP3, AAC, AMR, OGG, Opus und FLAC — etwa nach leerem Akku, Absturz oder vollem Speicher. Der Ton muss noch in der Datei liegen; wurde er überschrieben, kann ihn niemand zurückholen.</p><a href="#hilfe">Zur Fehlerhilfe →</a></div>
+      <div class="card"><span class="pill">Käufe</span><h2>Abo &amp; Pro</h2><p>Käufe rechnet Google Play ab. Verwalten oder kündigen kannst du Abos dort. Nach einem Handywechsel hilft <em>Käufe wiederherstellen</em>.</p><a href="https://support.google.com/googleplay/answer/7018481?hl=de" rel="noopener noreferrer">Google-Play-Abo-Hilfe →</a></div>
+      <div class="card"><span class="pill">Datenschutz</span><h2>Deine Aufnahmen</h2><p>Die Reparatur läuft vollständig auf deinem Handy. Keine Aufnahme wird hochgeladen, es gibt kein Nutzerkonto und keine Cloud-Verarbeitung.</p><a href="privacy.html">Datenschutz lesen →</a></div>
+    </section>
+
+    <article id="hilfe">
+      <section lang="de">
+        <h2>Fehlerhilfe</h2>
+        <h3>„Es wurde kein Ton gefunden“</h3>
+        <ul>
+          <li>Die Datei enthält keine Tondaten mehr. Das passiert, wenn der Speicher nach dem Abbruch weiterbeschrieben oder formatiert wurde.</li>
+          <li>Kopiere die Datei möglichst direkt vom Original (Handy, Diktiergerät, SD-Karte), nicht aus einer Wiederherstellungssoftware, die sie bereits neu zusammengesetzt hat.</li>
+          <li>Eine Datei, die nur wenige Kilobyte groß ist, enthält technisch nichts mehr, was rekonstruiert werden könnte.</li>
+        </ul>
+        <h3>Die App fragt nach einer Referenzaufnahme</h3>
+        <ul>
+          <li>Der Datei fehlen die Einstellungen, die zum Abspielen nötig sind. Nimm mit derselben App oder demselben Gerät und derselben Qualitätsstufe 10 Sekunden auf und wähle diese Aufnahme als Referenz.</li>
+          <li>Die App vergleicht die Einstellungen vorher und sagt dir, ob die Aufnahme passt. Jedes Ergebnis wird geprüft und nur behalten, wenn es abspielbar ist.</li>
+        </ul>
+        <h3>Die Aufnahme klingt zu schnell oder zu langsam</h3>
+        <ul>
+          <li>Manche Dateien verraten ihre Abtastrate nicht mehr. Die App nimmt die wahrscheinlichste. Klingen Stimmen falsch, tippe im Ergebnis auf <strong>Langsamer</strong> oder <strong>Schneller</strong> — die Aufnahme wird dann mit der anderen Geschwindigkeit neu gebaut.</li>
+        </ul>
+        <h3>„Nichts in dieser Datei ist Ton“</h3>
+        <ul>
+          <li>Die Datei ist vermutlich verschlüsselt (von einer Tresor- oder Privatsphäre-App) oder eine umbenannte Datei anderer Art. Öffnen kann sie nur die App, die sie verschlüsselt hat.</li>
+        </ul>
+        <h3>„Zu wenig freier Speicher“</h3>
+        <ul>
+          <li>Eine Reparatur schreibt eine zweite Kopie der Aufnahme. Für eine 500-MB-Datei brauchst du also rund 500 MB frei.</li>
+          <li>Unter <strong>Einstellungen → Speicher → Importierte Kopien löschen</strong> gibst du den Zwischenspeicher wieder frei.</li>
+        </ul>
+        <h3>Ein Kauf wird nicht erkannt</h3>
+        <ul>
+          <li>Tippe auf <strong>Käufe wiederherstellen</strong>, während du mit dem Google-Konto angemeldet bist, mit dem du gekauft hast. Käufe hängen an diesem Konto, nicht am Handy.</li>
+        </ul>
+        <h3>Open-Source-Hinweise</h3>
+        <p>Die Datei <code>AacCodebookData.kt</code> der App enthält die AAC-Huffman-Tabellen in der Form des Projekts <a href="https://github.com/pdeljanov/Symphonia" rel="noopener noreferrer">Symphonia</a> und steht unter der <a href="https://mozilla.org/MPL/2.0/" rel="noopener noreferrer">Mozilla Public License 2.0</a>. Ihren Quelltext findest du hier: <a href="oss/AacCodebookData.kt">AacCodebookData.kt</a>.</p>
+      </section>
+
+      <section class="language" lang="en">
+        <h2>Support in English</h2>
+        <p>Write to <a href="mailto:oskarpolster.business@gmail.com?subject=Audio%20Repair%20Support">oskarpolster.business@gmail.com</a> with your phone model, Android version, the Audio Repair version, the app or device the recording came from and its approximate size. Never send passwords or payment details by email.</p>
+        <h3>“No sound was found”</h3>
+        <p>The file no longer contains sound data. That happens when the storage was written to again or formatted after the interruption. Copy the file straight from the original phone, recorder or card where possible, rather than from recovery software that already reassembled it.</p>
+        <h3>The app asks for a reference recording</h3>
+        <p>The file lost the settings needed to play it. Record 10 seconds with the same app or device at the same quality setting and pick that as the reference. The app compares the settings first and tells you whether it fits; every result is checked and only kept if it plays.</p>
+        <h3>It sounds too fast or too slow</h3>
+        <p>Some files no longer say their sample rate, so the likeliest one is used. If voices sound wrong, tap <strong>Slower</strong> or <strong>Faster</strong> on the result and the recording is rebuilt at the other speed.</p>
+        <h3>“Nothing in this file is sound”</h3>
+        <p>The file is probably encrypted by a vault or privacy app, or another kind of file that was renamed. Only the app that encrypted it can open it.</p>
+        <h3>“Not enough free space”</h3>
+        <p>A repair writes a second copy of the recording, so a 500 MB file needs roughly 500 MB free. Settings → Storage → Clear imported copies frees the working space again.</p>
+        <h3>Subscriptions</h3>
+        <p>Purchases are billed and managed by Google Play. Tap <strong>Restore purchases</strong> while signed in with the Google account you bought with. Deleting the app does not cancel a subscription.</p>
+        <h3>Open-source notices</h3>
+        <p>The app's <code>AacCodebookData.kt</code> holds the AAC Huffman tables as tabulated by <a href="https://github.com/pdeljanov/Symphonia" rel="noopener noreferrer">Symphonia</a> and is licensed under the <a href="https://mozilla.org/MPL/2.0/" rel="noopener noreferrer">Mozilla Public License 2.0</a>. Its source: <a href="oss/AacCodebookData.kt">AacCodebookData.kt</a>.</p>
+      </section>
+    </article>
+  </main>
+  <footer>© 2026 Audio Repair · Oskar Polster<nav aria-label="Fußzeile"><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a><a href="deletion.html">Daten löschen</a><a href="imprint.html">Impressum</a></nav></footer>
+</body>
+</html>

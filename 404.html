@@ -49,21 +49,46 @@
     // to a guessed or placeholder App Store id.
     (function () {
       var parts = window.location.pathname.split('/').filter(Boolean);
-      var isVoyevaLink =
-        parts.length >= 2 &&
-        (parts[0] === 'trip' || parts[0] === 'user' || parts[0] === 'profile');
+      var kind = parts[0];
+      if (parts.length < 2 || ['trip', 'user', 'profile', 'join'].indexOf(kind) < 0) return;
 
-      if (!isVoyevaLink) return;
-
-      var deepLink = 'voyeva://' + parts[0] + '/' + parts[1];
+      var de = (navigator.language || '').toLowerCase().indexOf('de') === 0;
+      var play = 'https://play.google.com/store/apps/details?id=at.oskarpolster.voyeva';
+      var deepLink = 'voyeva://' + kind + '/' + encodeURIComponent(parts[1]);
       var btn = document.getElementById('openBtn');
-
-      document.getElementById('title').textContent = 'Open in Voyeva';
-      document.getElementById('msg').textContent =
-        'Open this trip or profile in Voyeva. If Voyeva is not installed, you can continue to the Voyeva website.';
+      var actions = document.getElementById('actions');
       document.querySelector('.code').style.display = 'none';
-      document.getElementById('actions').style.display = 'flex';
+      actions.style.display = 'flex';
+
+      if (kind === 'join') {
+        // Invite links: a friend without the app must still be able to join (no dead end).
+        var code = decodeURIComponent(parts[1]).toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+        document.title = de ? 'Einladung zu Voyeva' : 'Voyeva invitation';
+        document.getElementById('title').textContent = de ? 'Du bist zu einer Reise eingeladen' : "You're invited to a trip";
+        document.getElementById('msg').innerHTML = (de
+          ? 'Hol dir Voyeva, melde dich an, tippe auf <b>+</b> → <b>Reise beitreten</b> und gib diesen Code ein:'
+          : 'Get Voyeva, sign in, tap <b>+</b> → <b>Join trip</b> and enter this code:') +
+          '<br><span style="display:inline-block;margin-top:.6em;font-size:1.6em;font-weight:700;letter-spacing:.12em;opacity:1">' + code + '</span>';
+        btn.textContent = de ? 'Voyeva bei Google Play' : 'Get Voyeva on Google Play';
+        btn.href = play + '&referrer=' + encodeURIComponent('join_' + code);
+        var open = document.createElement('a');
+        open.className = 'btn secondary';
+        open.textContent = de ? 'In Voyeva öffnen' : 'Open in Voyeva';
+        open.href = 'voyeva://join/' + encodeURIComponent(code);
+        actions.insertBefore(open, actions.children[1]);
+        return;
+      }
+
+      document.getElementById('title').textContent = de ? 'In Voyeva öffnen' : 'Open in Voyeva';
+      document.getElementById('msg').textContent = de
+        ? 'Öffne diese Reise oder dieses Profil in Voyeva. Noch keine App? Hol sie dir bei Google Play.'
+        : "Open this trip or profile in Voyeva. Don't have the app yet? Get it on Google Play.";
       btn.href = deepLink;
+      var get = document.createElement('a');
+      get.className = 'btn secondary';
+      get.textContent = de ? 'Voyeva bei Google Play' : 'Get Voyeva on Google Play';
+      get.href = play;
+      actions.insertBefore(get, actions.children[1]);
     })();
   </script>
 </body>

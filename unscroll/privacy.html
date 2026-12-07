@@ -53,7 +53,7 @@
           <li><strong>Camera (Move unlock):</strong> When you choose push-ups or squats to unlock, Unscroll uses the front camera solely on-device (Apple Vision on iOS; Google ML Kit Pose Detection via CameraX on Android) to count repetitions. No photo or video is ever saved or transmitted.</li>
           <li><strong>Step Counter (Android):</strong> When you choose walking steps to unlock, Unscroll reads hardware step counts locally during the active unlock session.</li>
           <li><strong>Notification access (Android, optional):</strong> If you grant it, Unscroll holds back notifications from apps that are locked right now and lets Android show them again when the lock ends, and it pauses video or audio that a locked app is playing when the lock screen appears. Only a notification's app, flags and category are looked at; its title and text are never read or stored, and nothing leaves your device.</li>
-          <li><strong>NFC (Android):</strong> When you pair an NFC card or tag as a physical focus key, Unscroll reads only its hardware UID (stored as a local salted SHA-256 hash) or a local <code>unscroll://brick/</code> tag record. No personal or payment card data is read, stored or transmitted.</li>
+          <li><strong>NFC (Android):</strong> When you pair an NFC card or tag as a physical focus key, Unscroll reads only its hardware UID (stored only as a keyed SHA-256 hash, HMAC, whose key never leaves the device) or a local <code>unscroll://brick/</code> tag record. No personal or payment card data is read, stored or transmitted.</li>
         </ul>
 
         <h2>7. Purchases and subscriptions</h2>
