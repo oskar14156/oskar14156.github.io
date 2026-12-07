@@ -7,7 +7,7 @@
   const here = location.pathname;
   const btn = document.createElement('button');
   header.classList.add('has-menu');
-  btn.type = 'button'; btn.className = 'pf-menu-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pf-menu');
+  btn.type = 'button'; btn.className = 'pf-menu-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pf-menu'); btn.setAttribute('aria-label', 'Menu');
   btn.innerHTML = '<span class="pf-menu-icon" aria-hidden="true"><i></i><i></i></span><span class="pf-menu-label">Menu</span>';
   header.insertBefore(btn, header.firstChild);
 

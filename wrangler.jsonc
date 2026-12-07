@@ -4,7 +4,7 @@
   //   oskarpolster.montevier.com -> the personal portfolio (/developer/) at its root
   // GitHub Pages (oskar14156.github.io) keeps serving the same files; the app legal
   // links in App Store Connect and Google Play still point there.
-  // Deploy with: node cloudflare/update-media-sizes.mjs && npx wrangler deploy
+  // Deploy with: node cloudflare/prepare-deploy.mjs && npx wrangler deploy
   // (the same two commands are the deploy command in Cloudflare's GitHub build settings).
   "name": "oskar14156-site",
   "main": "cloudflare/worker.js",
