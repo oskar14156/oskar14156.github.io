@@ -37,6 +37,7 @@
   <url><loc>https://montevier.com/veil/imprint</loc></url>
   <url><loc>https://montevier.com/veil/privacy</loc></url>
   <url><loc>https://montevier.com/voyeva/terms</loc></url>
+  <url><loc>https://montevier.com/chatdossier/</loc></url>
   <url><loc>https://montevier.com/blur/deletion</loc></url>
   <url><loc>https://montevier.com/novus/imprint</loc></url>
   <url><loc>https://montevier.com/novus/privacy</loc></url>
@@ -87,6 +88,7 @@
   <url><loc>https://montevier.com/riseproof/imprint</loc></url>
   <url><loc>https://montevier.com/riseproof/privacy</loc></url>
   <url><loc>https://montevier.com/unscroll/deletion</loc></url>
+  <url><loc>https://montevier.com/chatdossier/terms</loc></url>
   <url><loc>https://montevier.com/belegfluss/imprint</loc></url>
   <url><loc>https://montevier.com/belegfluss/privacy</loc></url>
   <url><loc>https://montevier.com/canvas/leaderboard</loc></url>
@@ -108,11 +110,14 @@
   <url><loc>https://montevier.com/quietredact/privacy</loc></url>
   <url><loc>https://montevier.com/quietredact/support</loc></url>
   <url><loc>https://montevier.com/speechtrim/deletion</loc></url>
+  <url><loc>https://montevier.com/chatdossier/imprint</loc></url>
+  <url><loc>https://montevier.com/chatdossier/privacy</loc></url>
   <url><loc>https://montevier.com/actionmerge/deletion</loc></url>
   <url><loc>https://montevier.com/audiorepair/deletion</loc></url>
   <url><loc>https://montevier.com/quietredact/deletion</loc></url>
   <url><loc>https://montevier.com/steady-video/imprint</loc></url>
   <url><loc>https://montevier.com/steady-video/privacy</loc></url>
+  <url><loc>https://montevier.com/chatdossier/deletion</loc></url>
   <url><loc>https://montevier.com/novus/privacy-choices</loc></url>
   <url><loc>https://montevier.com/delete_account_invoice</loc></url>
   <url><loc>https://montevier.com/riseproof/terms-android</loc></url>
