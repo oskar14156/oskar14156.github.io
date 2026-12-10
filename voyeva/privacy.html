@@ -32,6 +32,7 @@
 
         <h2>4. Reisen, Aktivitäten und Ausgaben</h2>
         <p>In deinem Konto speichert Voyeva die Reisen, die du anlegst: Titel, Zeitraum, Reiseziele und Etappen samt Verkehrsmittel, Unterkünfte, geplante Aktivitäten mit Ort und Zeit, Flüge, Notizen, Packlisten, Reisedokumente sowie Ausgaben mit Betrag, Währung, Kategorie und der Aufteilung zwischen den Mitreisenden.</p>
+        <p>Freiwillig kannst du zu einer Reise eine <strong>Notfallkarte</strong> anlegen (Name und Telefonnummer einer Notfallkontaktperson, Versicherung, Polizzen-/Policennummer, Notrufnummer, Hinweise zur Botschaft) und bei Mitreisenden eine <strong>Zahlungsangabe</strong> hinterlegen (z. B. IBAN oder ein Revolut-/PayPal-/Venmo-Name), damit offene Beträge leichter beglichen werden können. Beides wird mit der Reise gespeichert und ist für alle Mitreisenden dieser Reise sichtbar. Zahlungen selbst laufen nie über Voyeva.</p>
         <p>Lädst du jemanden zu einer Reise ein, sehen die Mitreisenden den Inhalt dieser Reise — das ist der Zweck der Funktion. Wer eine Reise verlässt oder entfernt wird, verliert den Zugriff.</p>
 
         <h2>5. Fotos, Fotomediathek, Bordkarten und Dokumente</h2>
@@ -57,13 +58,14 @@
         <p>Teilst du einen Einladungs- oder Empfehlungslink, enthält er eine zufällige Kennung, aber keine persönlichen Daten. Wird ein Empfehlungscode eingelöst, speichern wir, wer wen eingeladen hat, um den Bonus gutzuschreiben.</p>
 
         <h2>10. KI-Funktionen</h2>
-        <p>KI-Funktionen (Reiseplanung, Reiseassistent, Import aus eingefügtem Text, z. B. aus ChatGPT, Orte aus Links und das Auslesen von Buchungsbestätigungen) nutzen <strong>Google Gemini</strong> (Google LLC / Google Ireland Ltd.). Wir übermitteln den Text bzw. die Datei, die du dafür eingibst oder auswählst, sowie eine Zusammenfassung der betreffenden Reise (Orte, Daten, Unterkünfte, Aktivitäten) über unsere Cloud Function. Kontaktdaten und deine E-Mail-Adresse senden wir nicht mit. Buchungsbestätigungen, Screenshots und eingefügte Texte können aber Namen, Buchungsnummern und andere personenbezogene Daten enthalten; wähle nur aus, was du verarbeiten lassen möchtest.</p>
+        <p>KI-Funktionen (Reiseplanung, Reiseassistent, Import aus eingefügtem Text, z. B. aus ChatGPT, Orte aus Links und das Auslesen von Buchungsbestätigungen) nutzen <strong>Google Gemini</strong> (Google LLC / Google Ireland Ltd.). Wir übermitteln den Text bzw. die Datei (Bild, PDF, Audio- oder Videodatei), die du dafür eingibst oder auswählst, sowie eine Zusammenfassung der betreffenden Reise (Orte, Daten, Unterkünfte, Aktivitäten) über unsere Cloud Function. Kontaktdaten und deine E-Mail-Adresse senden wir nicht mit. Buchungsbestätigungen, Screenshots und eingefügte Texte können aber Namen, Buchungsnummern und andere personenbezogene Daten enthalten; wähle nur aus, was du verarbeiten lassen möchtest.</p>
         <p>Google verwendet diese Daten nach den für uns geltenden Bedingungen für bezahlte Dienste nicht zum Training seiner Modelle und speichert sie nur befristet zur Missbrauchserkennung. Hinterlegst du einen eigenen Gemini-API-Schlüssel, sendet die App die Anfrage direkt von deinem Gerät an Google; dann gelten deine eigenen Vereinbarungen mit Google.</p>
         <p>Fügst du einen Link (z. B. TikTok, Instagram, YouTube) ein, ruft die App dessen öffentliche Vorschau beim jeweiligen Dienst ab; dieser erhält dabei deine IP-Adresse und den Link.</p>
         <p>KI-Antworten können falsch sein. Prüfe Öffnungszeiten, Preise, Einreise- und Sicherheitshinweise immer an der offiziellen Quelle.</p>
 
         <h2>11. Karten, Orte und weitere Dienste</h2>
-        <p><strong>Android:</strong> Kartenkacheln laden wir von OpenFreeMap, VersaTiles (Satellitenbilder) und NASA GIBS (Globus); Orte suchen wir über OpenStreetMap (Nominatim, Photon), Wikipedia/Wikimedia und den Geocoder der Google-Play-Dienste; Strecken berechnen öffentliche OSRM- und OpenRailRouting-Server. <strong>iOS:</strong> Apple Maps (MapKit). Für Wetter nutzen wir auf Android MET Norway (Vorhersage) und NASA POWER (vergangene Tage und Klimawerte), auf iOS Open-Meteo; für Wechselkurse open.er-api.com, für Flugdaten AviationStack (über unseren Server).</p>
+        <p><strong>Android:</strong> Kartenkacheln laden wir von OpenFreeMap, VersaTiles (Satellitenbilder) und NASA GIBS (Globus); Orte suchen wir über OpenStreetMap (Nominatim, Photon), Wikipedia/Wikimedia und den Geocoder der Google-Play-Dienste; Strecken berechnen öffentliche OSRM- und OpenRailRouting-Server. <strong>iOS:</strong> Apple Maps (MapKit). Für Wetter nutzen wir auf Android MET Norway (Vorhersage) und NASA POWER (vergangene Tage und Klimawerte), auf iOS Open-Meteo; für Wechselkurse Frankfurter (api.frankfurter.app, Daten der Europäischen Zentralbank) und open.er-api.com, für Flugdaten AviationStack (über unseren Server).</p>
+        <p>Bordkarten und Barcodes liest die App mit <strong>Google ML Kit</strong> direkt auf dem Gerät aus; das Bild verlässt dein Gerät dabei nicht. ML Kit sendet jedoch technische Nutzungsdaten (Gerätemodell, Betriebssystem, App-Version, Dauer und Fehlercodes der Erkennung) an Google, damit Google die Funktion betreiben und verbessern kann; Kontodaten oder Inhalte gehören nicht dazu.</p>
         <p>Diese Anbieter erhalten deine IP-Adresse und die jeweilige Abfrage (Suchbegriff, Ort bzw. Koordinaten, Datum, Währungspaar, Flugnummer), aber keine Kontodaten.</p>
 
         <h2>12. Käufe, Abonnements und Schutz vor Missbrauch</h2>
@@ -86,11 +88,11 @@
           <thead><tr><th>Empfänger</th><th>Zweck</th><th>Übermittelte Daten</th></tr></thead>
           <tbody>
             <tr><td>Google Ireland / Google LLC (Firebase: Auth, Firestore, Storage, Functions, Cloud Messaging, App Check, Crashlytics, Analytics)</td><td>Konto, Datenbank, Dateispeicher, Serverfunktionen, Push, Missbrauchsschutz, Absturzberichte*</td><td>Konto- und Reisedaten, hochgeladene Dateien, Push-Token, Gerätemerkmale</td></tr>
-            <tr><td>Google (Gemini, Cloud Vision, Play Billing, Play Integrity, Geocoder)</td><td>KI-Antworten, Bildprüfung, Käufe, App-Prüfung, Ortsnamen</td><td>Anfragetext bzw. ausgewählte Datei, öffentliche Bilder, Kaufbelege, Koordinaten</td></tr>
+            <tr><td>Google (Gemini, Cloud Vision, Play Billing, Play Integrity, Geocoder, ML Kit)</td><td>KI-Antworten, Bildprüfung, Käufe, App-Prüfung, Ortsnamen, Barcode-Erkennung</td><td>Anfragetext bzw. ausgewählte Datei, öffentliche Bilder, Kaufbelege, Koordinaten, technische Nutzungsdaten von ML Kit</td></tr>
             <tr><td>Apple (App Store, Sign in with Apple, MapKit, App Attest) — nur iOS</td><td>Anmeldung, Käufe, Karten, App-Prüfung</td><td>Kaufbelege, Anmeldekennung, Kartenanfragen</td></tr>
             <tr><td>RevenueCat, Inc.</td><td>Kaufverwaltung</td><td>Interne Nutzerkennung, Kaufbelege, Gerätemerkmale</td></tr>
             <tr><td>OpenFreeMap, VersaTiles, NASA GIBS, OpenStreetMap (Nominatim, Photon, OSRM), OpenRailRouting, Wikimedia</td><td>Karten, Ortssuche, Strecken, Ortsfotos</td><td>IP-Adresse, Suchbegriff bzw. Koordinaten</td></tr>
-            <tr><td>MET Norway, NASA POWER, Open-Meteo (iOS), open.er-api.com, AviationStack</td><td>Wetter, Wechselkurse, Flugdaten</td><td>Nur die jeweilige Abfrage</td></tr>
+            <tr><td>MET Norway, NASA POWER, Open-Meteo (iOS), Frankfurter, open.er-api.com, AviationStack</td><td>Wetter, Wechselkurse, Flugdaten</td><td>Nur die jeweilige Abfrage</td></tr>
           </tbody>
         </table>
         </div>
@@ -153,6 +155,7 @@
 
         <h2>4. Trips, activities and expenses</h2>
         <p>Voyeva stores the trips you create: title, dates, destinations and legs including means of transport, stays, planned activities with place and time, flights, notes, packing lists, travel documents, and expenses with amount, currency, category and the split between travellers.</p>
+        <p>Optionally you can add an <strong>emergency card</strong> to a trip (name and phone number of an emergency contact, insurer, policy number, emergency hotline, embassy notes) and store a <strong>payment detail</strong> for travellers (e.g. an IBAN or a Revolut/PayPal/Venmo handle) so that balances are easier to settle. Both are stored with the trip and are visible to everyone on that trip. Payments themselves never go through Voyeva.</p>
         <p>When you invite someone to a trip, they can see that trip's contents — that is the point of the feature. Anyone who leaves or is removed loses access.</p>
 
         <h2>5. Photos, photo library, boarding passes and documents</h2>
@@ -178,13 +181,14 @@
         <p>An invitation or referral link you share contains a random identifier but no personal data. When a referral code is redeemed, we store who invited whom to credit the bonus.</p>
 
         <h2>10. AI features</h2>
-        <p>AI features (trip planning, the travel assistant, importing pasted text, e.g. from ChatGPT, places from links, and reading booking confirmations) use <strong>Google Gemini</strong> (Google LLC / Google Ireland Ltd.). We forward the text or file you enter or select, together with a summary of the trip concerned (places, dates, stays, activities), through our Cloud Function. We do not send contact details or your email address. Booking confirmations, screenshots and pasted text may however contain names, booking references and other personal data; only select what you want processed.</p>
+        <p>AI features (trip planning, the travel assistant, importing pasted text, e.g. from ChatGPT, places from links, and reading booking confirmations) use <strong>Google Gemini</strong> (Google LLC / Google Ireland Ltd.). We forward the text or file (image, PDF, audio or video file) you enter or select, together with a summary of the trip concerned (places, dates, stays, activities), through our Cloud Function. We do not send contact details or your email address. Booking confirmations, screenshots and pasted text may however contain names, booking references and other personal data; only select what you want processed.</p>
         <p>Under the paid-service terms that apply to us, Google does not use this data to train its models and keeps it only for a limited time for abuse detection. If you add your own Gemini API key, the app sends the request directly from your device to Google, and your own agreement with Google applies.</p>
         <p>If you paste a link (e.g. TikTok, Instagram, YouTube), the app fetches its public preview from that service, which receives your IP address and the link.</p>
         <p>AI answers can be wrong. Always verify opening hours, prices, entry requirements and safety advice with the official source.</p>
 
         <h2>11. Maps, places and other services</h2>
-        <p><strong>Android:</strong> map tiles come from OpenFreeMap, VersaTiles (satellite imagery) and NASA GIBS (globe); place search uses OpenStreetMap (Nominatim, Photon), Wikipedia/Wikimedia and the Google Play services geocoder; routes are computed by public OSRM and OpenRailRouting servers. <strong>iOS:</strong> Apple Maps (MapKit). For weather we use MET Norway (forecast) and NASA POWER (past days and climate averages) on Android and Open-Meteo on iOS; open.er-api.com for exchange rates and AviationStack for flight data (via our server).</p>
+        <p><strong>Android:</strong> map tiles come from OpenFreeMap, VersaTiles (satellite imagery) and NASA GIBS (globe); place search uses OpenStreetMap (Nominatim, Photon), Wikipedia/Wikimedia and the Google Play services geocoder; routes are computed by public OSRM and OpenRailRouting servers. <strong>iOS:</strong> Apple Maps (MapKit). For weather we use MET Norway (forecast) and NASA POWER (past days and climate averages) on Android and Open-Meteo on iOS; Frankfurter (api.frankfurter.app, European Central Bank data) and open.er-api.com for exchange rates, and AviationStack for flight data (via our server).</p>
+        <p>Boarding passes and barcodes are read on your device with <strong>Google ML Kit</strong>; the image does not leave your device. ML Kit does send technical usage data (device model, OS, app version, recognition latency and error codes) to Google so that Google can operate and improve the feature; this does not include account data or content.</p>
         <p>These providers receive your IP address and the respective query (search term, place or coordinates, date, currency pair, flight number), never account data.</p>
 
         <h2>12. Purchases, subscriptions and abuse prevention</h2>
@@ -207,11 +211,11 @@
           <thead><tr><th>Recipient</th><th>Purpose</th><th>Data transmitted</th></tr></thead>
           <tbody>
             <tr><td>Google Ireland / Google LLC (Firebase: Auth, Firestore, Storage, Functions, Cloud Messaging, App Check, Crashlytics, Analytics)</td><td>Account, database, file storage, server functions, push, abuse prevention, crash reports*</td><td>Account and trip data, uploaded files, push token, device attributes</td></tr>
-            <tr><td>Google (Gemini, Cloud Vision, Play Billing, Play Integrity, Geocoder)</td><td>AI answers, image screening, purchases, app verification, place names</td><td>Request text or selected file, public images, purchase receipts, coordinates</td></tr>
+            <tr><td>Google (Gemini, Cloud Vision, Play Billing, Play Integrity, Geocoder, ML Kit)</td><td>AI answers, image screening, purchases, app verification, place names, barcode recognition</td><td>Request text or selected file, public images, purchase receipts, coordinates, ML Kit technical usage data</td></tr>
             <tr><td>Apple (App Store, Sign in with Apple, MapKit, App Attest) — iOS only</td><td>Sign-in, purchases, maps, app verification</td><td>Purchase receipts, sign-in identifier, map queries</td></tr>
             <tr><td>RevenueCat, Inc.</td><td>Purchase management</td><td>Internal user id, purchase receipts, device attributes</td></tr>
             <tr><td>OpenFreeMap, VersaTiles, NASA GIBS, OpenStreetMap (Nominatim, Photon, OSRM), OpenRailRouting, Wikimedia</td><td>Maps, place search, routes, place photos</td><td>IP address, search term or coordinates</td></tr>
-            <tr><td>MET Norway, NASA POWER, Open-Meteo (iOS), open.er-api.com, AviationStack</td><td>Weather, exchange rates, flight data</td><td>The respective query only</td></tr>
+            <tr><td>MET Norway, NASA POWER, Open-Meteo (iOS), Frankfurter, open.er-api.com, AviationStack</td><td>Weather, exchange rates, flight data</td><td>The respective query only</td></tr>
           </tbody>
         </table>
         </div>
