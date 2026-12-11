@@ -15,14 +15,14 @@
   <a class="skip" href="#content">Zum Inhalt springen</a>
   <header><a class="brand" href="index.html">VOYEVA</a><nav aria-label="Hauptnavigation"><a href="index.html">Support</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a><a aria-current="page" href="deletion.html">Konto löschen</a><a href="imprint.html">Impressum</a></nav></header>
   <main id="content">
-    <section class="hero"><span class="eyebrow">Daten löschen</span><h1>Konto und Daten löschen</h1><p>Voyeva löscht dein Konto direkt in der App — ohne Formular, ohne E-Mail, ohne Wartezeit.</p><span class="pill">Stand / Last updated: 2. Dezember 2026</span></section>
+    <section class="hero"><span class="eyebrow">Daten löschen</span><h1>Konto und Daten löschen</h1><p>Voyeva löscht dein Konto direkt in der App — ohne Formular, ohne E-Mail, ohne Wartezeit.</p><span class="pill">Stand / Last updated: 11. Dezember 2026</span></section>
     <article>
       <section class="language" lang="de" id="de">
         <h2>Konto in der App löschen</h2>
         <ol>
           <li>Öffne Voyeva und melde dich mit dem Konto an, das gelöscht werden soll.</li>
-          <li>Gehe zu <strong>Einstellungen</strong> (Zahnrad-Symbol).</li>
-          <li>Scrolle nach unten zu <strong>Konto löschen</strong>.</li>
+          <li>Öffne die <strong>Einstellungen</strong>: unter Android im Tab <strong>Profil</strong> oben rechts auf das Symbol mit den drei Schiebereglern („Profil und Einstellungen“) tippen.</li>
+          <li>Scrolle ganz nach unten zu <strong>Konto löschen</strong>.</li>
           <li>Bestätige im Dialog. Aus Sicherheitsgründen kann eine erneute Anmeldung verlangt werden.</li>
         </ol>
         <p class="notice">Die Löschung ist <strong>endgültig</strong>. Es gibt keinen Papierkorb und keine Wiederherstellung.</p>
@@ -36,7 +36,7 @@
           <li>Follower- und Gefolgt-Beziehungen sowie offene Follower-Anfragen.</li>
           <li>Deine Mitteilungen, dein Live-Standort und dein Push-Token; deine geteilten Fotos und dein Profilbild, Banner, Reise-Cover und Dokumente in unserem Dateispeicher.</li>
           <li>Dein Benutzername ist 30 Tage gesperrt, damit sich niemand als du ausgeben kann, und danach wieder frei.</li>
-          <li>Der Anmeldedatensatz bei Firebase Authentication samt E-Mail-Adresse.</li>
+          <li>Der Anmeldedatensatz bei Firebase Authentication samt E-Mail-Adresse und dein Kundendatensatz bei RevenueCat.</li>
         </ul>
 
         <h2>Was bestehen bleibt — und warum</h2>
@@ -47,7 +47,7 @@
           <li>Ein <strong>pseudonymisierter Hashwert</strong> deiner E-Mail-Adresse bzw. Anmeldekennung mit der Zahl der genutzten Gratis-KI-Anfragen und ob ein Empfehlungscode eingelöst wurde: 24 Monate, damit Gratis-Kontingente nicht durch Neuanmeldung erneut bezogen werden.</li>
           <li><strong>Trip-Pass-Käufe</strong> als Nachweis ohne Kontobezug, damit ein Kauf nicht doppelt eingelöst wird.</li>
           <li><strong>Abrechnungsnachweise</strong> von Google Play bzw. Apple bewahren wir so lange auf, wie es das Steuerrecht vorschreibt. Sie enthalten keine Zahlungsdaten.</li>
-          <li>Server-Protokolle laufen nach 30 Tagen aus, Absturzberichte nach 90 Tagen. Sicherungskopien der Datenbank, in denen gelöschte Daten weiterleben, gibt es nicht.</li>
+          <li>Server-Protokolle laufen nach 30 Tagen aus, Absturzberichte nach 90 Tagen, Analysedaten nach 2 Monaten; beide sind nicht mit deinem Konto verknüpft. Sicherungskopien der Datenbank, in denen gelöschte Daten weiterleben, gibt es nicht.</li>
         </ul>
 
         <h2 id="abo">Dein Abo kündigen — separat!</h2>
@@ -65,13 +65,13 @@
         </ol>
         <p>Rückerstattungen beantragst du bei Apple unter <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
 
-        <h2>Einzelne Dinge löschen, ohne das Konto aufzugeben</h2>
+        <h2 id="einzeln">Einzelne Dinge löschen, ohne das Konto aufzugeben</h2>
         <ul>
           <li><strong>Eine Reise:</strong> Reise öffnen → <strong>⋯ → Reise löschen</strong>.</li>
           <li><strong>Eine Veröffentlichung zurücknehmen:</strong> Reise bearbeiten → Sichtbarkeit <strong>Privat</strong>. Die Kopie im Feed verschwindet.</li>
           <li><strong>Ein Foto:</strong> Foto in der Reise antippen → löschen.</li>
           <li><strong>Ein mit der Gruppe geteiltes Foto:</strong> Foto antippen → <strong>Nicht mehr mit der Gruppe teilen</strong>. Die Kopie auf dem Server wird gelöscht.</li>
-          <li><strong>Ein Kommentar:</strong> auf den Kommentar tippen und halten → <strong>Löschen</strong>.</li>
+          <li><strong>Ein Kommentar:</strong> unter Android auf das Papierkorb-Symbol neben deinem Kommentar tippen → <strong>Löschen</strong> bestätigen.</li>
           <li><strong>Live-Standort:</strong> Einstellungen → <strong>Live-Standort mit Freunden teilen</strong> ausschalten. Die zuletzt übertragene Position wird gelöscht.</li>
           <li><strong>Profil auf privat stellen:</strong> Einstellungen → <strong>Privates Konto</strong>.</li>
           <li><strong>Absturzberichte und Nutzungsstatistik:</strong> Einstellungen → <strong>Diagnosedaten &amp; Nutzung teilen</strong> ausschalten.</li>
@@ -89,8 +89,8 @@
         <h2>Delete your account in the app</h2>
         <ol>
           <li>Open Voyeva and sign in with the account you want deleted.</li>
-          <li>Go to <strong>Settings</strong> (gear icon).</li>
-          <li>Scroll down to <strong>Delete Account</strong>.</li>
+          <li>Open <strong>Settings</strong>: on Android, tap the icon with three sliders ("Profile and settings") at the top right of the <strong>Profile</strong> tab.</li>
+          <li>Scroll all the way down to <strong>Delete Account</strong>.</li>
           <li>Confirm in the dialog. For security you may be asked to sign in again.</li>
         </ol>
         <p class="notice">Deletion is <strong>permanent</strong>. There is no trash and no recovery.</p>
@@ -104,7 +104,7 @@
           <li>Follower and following relationships, plus pending follow requests.</li>
           <li>Your notifications, live location and push token; your shared photos and your profile picture, banner, trip covers and documents in our file storage.</li>
           <li>Your username is blocked for 30 days so nobody can impersonate you, then released.</li>
-          <li>The Firebase Authentication sign-in record including your email address.</li>
+          <li>The Firebase Authentication sign-in record including your email address, and your customer record at RevenueCat.</li>
         </ul>
 
         <h2>What remains — and why</h2>
@@ -115,7 +115,7 @@
           <li>A <strong>pseudonymised hash</strong> of your email address or sign-in identifier with the number of free AI requests used and whether a referral code was redeemed: 24 months, so free quotas cannot be claimed again by re-registering.</li>
           <li><strong>Trip Pass purchases</strong> as a record with no link to your account, so a purchase cannot be redeemed twice.</li>
           <li><strong>Billing records</strong> from Google Play or Apple are kept for as long as tax law requires. They contain no payment data.</li>
-          <li>Server logs expire after 30 days, crash reports after 90 days. There are no database backups in which deleted data lives on.</li>
+          <li>Server logs expire after 30 days, crash reports after 90 days, analytics data after 2 months; the latter two are not linked to your account. There are no database backups in which deleted data lives on.</li>
         </ul>
 
         <h2 id="subscription">Cancel your subscription — separately!</h2>
@@ -133,13 +133,13 @@
         </ol>
         <p>Request refunds from Apple at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
 
-        <h2>Delete individual things without giving up the account</h2>
+        <h2 id="partial">Delete individual things without giving up the account</h2>
         <ul>
           <li><strong>A trip:</strong> open it → <strong>⋯ → Delete trip</strong>.</li>
           <li><strong>Unpublish:</strong> edit the trip → visibility <strong>Private</strong>. The feed copy disappears.</li>
           <li><strong>A photo:</strong> tap the photo in the trip → delete.</li>
           <li><strong>A photo shared with the group:</strong> tap the photo → <strong>Stop sharing with the group</strong>. The copy on the server is deleted.</li>
-          <li><strong>A comment:</strong> long-press the comment → <strong>Delete</strong>.</li>
+          <li><strong>A comment:</strong> on Android, tap the trash icon next to your comment → confirm <strong>Delete</strong>.</li>
           <li><strong>Live location:</strong> Settings → turn off <strong>Share live location with friends</strong>. The last transmitted position is deleted.</li>
           <li><strong>Make your profile private:</strong> Settings → <strong>Private account</strong>.</li>
           <li><strong>Crash reports and usage statistics:</strong> Settings → turn off <strong>Share diagnostics &amp; usage</strong>.</li>
