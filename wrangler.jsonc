@@ -1,7 +1,9 @@
 {
   // Cloudflare Worker that serves this repo as a static site.
-  //   montevier.com              -> the apps home page (index.html) and all app legal pages
   //   oskarpolster.montevier.com -> the personal portfolio (/developer/) at its root
+  // Since 12 Dec 2026 montevier.com and www.montevier.com belong to the montevier-site worker
+  // (~/development/websites/montevier), which copies this repo's app legal pages in at build.
+  // Do not add them back here: a deploy would take the domains away from the new site.
   // GitHub Pages (oskar14156.github.io) keeps serving the same files; the app legal
   // links in App Store Connect and Google Play still point there.
   // Deploy with: node cloudflare/prepare-deploy.mjs && npx wrangler deploy
@@ -11,8 +13,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
-    { "pattern": "montevier.com", "custom_domain": true },
-    { "pattern": "www.montevier.com", "custom_domain": true },
     { "pattern": "oskarpolster.montevier.com", "custom_domain": true }
   ],
   "assets": {
