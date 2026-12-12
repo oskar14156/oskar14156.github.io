@@ -2,7 +2,7 @@
   // Cloudflare Worker that serves this repo as a static site.
   //   oskarpolster.montevier.com -> the personal portfolio (/developer/) at its root
   // Since 12 Dec 2026 montevier.com and www.montevier.com belong to the montevier-site worker
-  // (~/development/websites/montevier), which copies this repo's app legal pages in at build.
+  // (~/development/websites/montevier/site), which copies this repo's app legal pages in at build.
   // Do not add them back here: a deploy would take the domains away from the new site.
   // GitHub Pages (oskar14156.github.io) keeps serving the same files; the app legal
   // links in App Store Connect and Google Play still point there.
