@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Datenschutzerklärung für Santa Videoanruf. Nichts wird aufgenommen, die Kamera wird nie verwendet.">
+  <title>Santa Videoanruf — Datenschutz / Privacy Policy</title>
+  <link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://montevier.com/santa/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONTEVIER">
+<meta property="og:title" content="Santa Videoanruf — Datenschutz / Privacy Policy">
+<meta property="og:description" content="Datenschutzerklärung für Santa Videoanruf. Nichts wird aufgenommen, die Kamera wird nie verwendet.">
+<meta property="og:url" content="https://montevier.com/santa/privacy">
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt springen</a>
+  <header>
+    <a class="brand" href="index.html">SANTA VIDEOANRUF</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html">Support</a><a aria-current="page" href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a><a href="deletion.html">Daten löschen</a><a href="imprint.html">Impressum</a>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <span class="eyebrow">Stand: 15. Dezember 2026</span>
+      <h1>Datenschutzerklärung &amp; Privacy Policy</h1>
+      <p>Santa Videoanruf (Android, Paketname com.montevier.santa) verbindet dein Kind für bis zu 5 Minuten live mit einem animierten Weihnachtsmann, dessen Antworten eine KI erzeugt. Hier steht, welche Daten dabei wohin gehen.</p>
+    </section>
+
+    <article>
+      <section lang="de">
+        <h2>1. Verantwortlicher</h2>
+        <p>Oskar Polster, Grafenberg 116, 3730 Grafenberg, Österreich<br>
+        E-Mail: <a href="mailto:privacy@montevier.com">privacy@montevier.com</a></p>
+
+        <h2>2. Kurzfassung</h2>
+        <div class="notice">
+          <p>Die App nimmt nichts auf. Sie speichert kein Audio und keine Gesprächstexte, und die Kamera wird nie verwendet. Während eines Anrufs geht die Stimme deines Kindes live an OpenAI, damit der Weihnachtsmann antworten kann. Vorname, Wünsche, gute Taten und Sprache, die du eingibst, gehen einmal pro Anruf an unsere Server-Funktion und an OpenAI. Wir speichern davon nichts. Es gibt kein Konto, keinen Login, keine Werbung und kein Tracking.</p>
+        </div>
+
+        <h2>3. Was du als Elternteil eingibst</h2>
+        <p>Vor einem Anruf gibst du ein:</p>
+        <ul>
+          <li>den <strong>Vornamen</strong> deines Kindes,</li>
+          <li>seine <strong>Wünsche</strong>,</li>
+          <li><strong>gute Taten</strong>, die der Weihnachtsmann loben soll,</li>
+          <li>die <strong>Sprache</strong> des Weihnachtsmanns.</li>
+        </ul>
+        <p>Diese Angaben werden lokal auf deinem Gerät gespeichert, damit das Formular beim nächsten Mal schon ausgefüllt ist. Für jeden Anruf werden sie einmal an unsere Server-Funktion geschickt (Abschnitt 4). Sie gibt sie an OpenAI weiter, als Teil der Anweisungen für den Weihnachtsmann.</p>
+        <p>Vor dem ersten Anruf bestätigst du, dass du erziehungsberechtigt bist, dass du während des ganzen Anrufs bei deinem Kind bleibst und dass du in die Übertragung der Stimme deines Kindes an OpenAI einwilligst.</p>
+
+        <h2>4. Unsere Server-Funktion</h2>
+        <p>Eine kleine Server-Funktion startet jeden Anruf. Sie läuft bei <strong>Google Cloud Functions / Firebase</strong> in der Region europe-west3 (Frankfurt am Main). Betreiber ist Google Ireland Limited bzw. Google LLC. Die Funktion:</p>
+        <ul>
+          <li>erstellt bei OpenAI eine kurzlebige Sitzung für genau diesen Anruf,</li>
+          <li>übergibt dabei deine Angaben aus Abschnitt 3 an die Anweisungen des Weihnachtsmanns,</li>
+          <li>speichert weder den Namen noch die Wünsche noch das Gespräch,</li>
+          <li>protokolliert nur technischen Status und Fehler.</li>
+        </ul>
+        <p><strong>IP-Adresse:</strong> Die Funktion verwendet deine IP-Adresse für eine kurzfristige Grenze gegen Missbrauch (zu viele Anfragen in kurzer Zeit). Sie liegt dafür nur im Arbeitsspeicher und wird nicht gespeichert.</p>
+        <p>Datenschutzhinweise von Google: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+
+        <h2>5. Mikrofon und das Gespräch mit dem Weihnachtsmann</h2>
+        <p>Das Mikrofon wird nur während eines Anrufs verwendet. Die Stimme deines Kindes wird live an die Realtime-API von <strong>OpenAI</strong> (OpenAI, L.L.C. bzw. OpenAI Ireland Ltd.) übertragen. Nur so kann der Weihnachtsmann verstehen und antworten. Seine Antworten erzeugt die KI von OpenAI. Untertitel werden live auf dem Bildschirm angezeigt.</p>
+        <ul>
+          <li>Die App nimmt nichts auf. Sie speichert kein Audio und keine Gesprächstexte.</li>
+          <li>Die Kamera wird nie verwendet.</li>
+          <li>Daten, die über die API an OpenAI gehen, verwendet OpenAI nicht zum Training seiner Modelle.</li>
+          <li>OpenAI kann API-Daten bis zu 30 Tage aufbewahren, um Missbrauch zu erkennen, und löscht sie danach.</li>
+        </ul>
+        <p>OpenAI kann Daten auf Servern in den USA verarbeiten. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission. Mehr zur Datennutzung der OpenAI-API: <a href="https://openai.com/enterprise-privacy/" rel="noopener noreferrer">openai.com/enterprise-privacy</a>. Datenschutzhinweise von OpenAI: <a href="https://openai.com/policies/privacy-policy/" rel="noopener noreferrer">openai.com/policies/privacy-policy</a>.</p>
+
+        <h2>6. Käufe</h2>
+        <p>Anrufe kaufst du als einmalige In-App-Käufe (Anrufpakete) über <strong>Google Play Billing</strong>. Zahlungsdaten verarbeitet nur Google; wir sehen sie nicht.</p>
+        <p>Käufe und das Guthaben an verbleibenden Anrufen verwaltet <strong>RevenueCat, Inc.</strong> (USA) für uns. Dabei werden verarbeitet:</p>
+        <ul>
+          <li>eine zufällige, anonyme App-Nutzer-ID,</li>
+          <li>der Kaufverlauf,</li>
+          <li>das Guthaben an verbleibenden Anrufen.</li>
+        </ul>
+        <p>Kein Name, keine E-Mail-Adresse. Wird die App neu installiert, entsteht eine neue anonyme ID. Nicht genutzte Anrufe können dabei verloren gehen. Datenschutzhinweise von RevenueCat: <a href="https://www.revenuecat.com/privacy" rel="noopener noreferrer">revenuecat.com/privacy</a>.</p>
+
+        <h2>7. Absturz- und Fehlerberichte</h2>
+        <p>Damit wir Fehler finden und beheben können, nutzen wir <strong>Sentry</strong> (Functional Software, Inc.). Die Daten liegen in der EU-Datenregion in Deutschland. Stürzt die App ab oder tritt ein Fehler auf, geht ein Bericht mit technischen Angaben zu Gerät und App an Sentry, etwa Fehlermeldung, App-Version, Android-Version und Gerätemodell.</p>
+        <p>Berichte enthalten keine personenbezogenen Daten, keine Untertitel und keine Eingaben aus dem Formular. Die Übermittlung personenbezogener Standarddaten ist abgeschaltet; deine IP-Adresse wird nicht gespeichert. Datenschutzhinweise von Sentry: <a href="https://sentry.io/privacy/" rel="noopener noreferrer">sentry.io/privacy</a>.</p>
+
+        <h2>8. Was wir nicht tun</h2>
+        <ul>
+          <li>Keine Werbung, keine Werbe-ID.</li>
+          <li>Kein Analytics, kein Tracking.</li>
+          <li>Kein Konto, kein Login, keine sozialen Funktionen.</li>
+          <li>Keine Aufnahme von Ton oder Bild, keine Nutzung der Kamera.</li>
+          <li>Keine Weitergabe von Daten für Marketing.</li>
+        </ul>
+
+        <h2>9. Rechtsgrundlagen</h2>
+        <ul>
+          <li><strong>Vertrag</strong> (Art. 6 Abs. 1 lit. b DSGVO): Anruf bereitstellen und Käufe abwickeln.</li>
+          <li><strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a und Art. 8 DSGVO, erteilt durch den Elternteil): Übertragung der Stimme des Kindes an OpenAI.</li>
+          <li><strong>Berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f DSGVO): Absturzberichte und Grenze gegen Missbrauch.</li>
+        </ul>
+
+        <h2>10. Speicherdauer</h2>
+        <p>Deine Eingaben bleiben auf deinem Gerät, bis du die App entfernst. Unsere Server-Funktion speichert keine Inhalte. OpenAI kann API-Daten bis zu 30 Tage aufbewahren. Kaufdaten verarbeitet RevenueCat für die Dauer der Geschäftsbeziehung und die gesetzlichen Aufbewahrungsfristen.</p>
+
+        <h2>11. Kinder</h2>
+        <p>Die App ist dafür gemacht, dass ein Elternteil sie gemeinsam mit seinem Kind nutzt (Google Play Familienprogramm). Wir erheben wissentlich keine personenbezogenen Daten von Kindern außer dem, was der Elternteil eingibt, und der Stimme während des Anrufs. Beides geschieht unter der Kontrolle und mit der Einwilligung des Elternteils. Eltern erreichen uns unter <a href="mailto:privacy@montevier.com">privacy@montevier.com</a>.</p>
+
+        <h2>12. Deine Rechte</h2>
+        <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Eine Einwilligung kannst du jederzeit widerrufen, etwa indem du einen Anruf beendest und keinen neuen startest. Der Widerruf gilt für die Zukunft. Du kannst dich bei einer Aufsichtsbehörde beschweren, in Österreich bei der <a href="https://www.dsb.gv.at" rel="noopener noreferrer">Datenschutzbehörde</a>. Schreib uns an <a href="mailto:privacy@montevier.com">privacy@montevier.com</a>.</p>
+
+        <h2>13. Änderungen</h2>
+        <p>Wesentliche Änderungen kündigen wir an dieser Stelle mit neuem Stand-Datum an.</p>
+      </section>
+
+      <section class="language" lang="en">
+        <h2>1. Controller</h2>
+        <p>Oskar Polster, Grafenberg 116, 3730 Grafenberg, Austria<br>
+        Email: <a href="mailto:privacy@montevier.com">privacy@montevier.com</a></p>
+
+        <h2>2. In short</h2>
+        <div class="notice">
+          <p>The app records nothing. It stores no audio and no transcripts, and the camera is never used. During a call your child's voice is streamed live to OpenAI so Santa can answer. The first name, wishes, good deeds and language you enter go to our server function and to OpenAI once per call. We store none of it. There is no account, no login, no advertising and no tracking.</p>
+        </div>
+
+        <h2>3. What you enter as a parent</h2>
+        <p>Before a call you enter:</p>
+        <ul>
+          <li>your child's <strong>first name</strong>,</li>
+          <li>their <strong>wishes</strong>,</li>
+          <li><strong>good deeds</strong> Santa should praise,</li>
+          <li><strong>Santa's language</strong>.</li>
+        </ul>
+        <p>These details are stored locally on your device so the form is filled in next time. For each call they are sent once to our server function (section 4). It passes them to OpenAI as part of Santa's instructions.</p>
+        <p>Before the first call you confirm that you are the child's legal guardian, that you will stay with your child for the whole call, and that you consent to your child's voice being sent to OpenAI.</p>
+
+        <h2>4. Our server function</h2>
+        <p>A small server function starts each call. It runs on <strong>Google Cloud Functions / Firebase</strong> in region europe-west3 (Frankfurt am Main). The operator is Google Ireland Limited or Google LLC. The function:</p>
+        <ul>
+          <li>creates a short-lived session at OpenAI for this one call,</li>
+          <li>passes your details from section 3 into Santa's instructions,</li>
+          <li>does not store the name, the wishes or the conversation,</li>
+          <li>logs only technical status and errors.</li>
+        </ul>
+        <p><strong>IP address:</strong> the function uses your IP address for a short-term limit against abuse (too many requests in a short time). It is held only in memory and is not stored.</p>
+        <p>Google's privacy notice: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+
+        <h2>5. Microphone and the conversation with Santa</h2>
+        <p>The microphone is used only during a call. Your child's voice is streamed live to the Realtime API of <strong>OpenAI</strong> (OpenAI, L.L.C. or OpenAI Ireland Ltd.). That is the only way Santa can understand and answer. Santa's replies are generated by OpenAI's AI. Captions are shown live on screen.</p>
+        <ul>
+          <li>The app records nothing. It stores no audio and no transcripts.</li>
+          <li>The camera is never used.</li>
+          <li>OpenAI does not use data sent through its API to train its models.</li>
+          <li>OpenAI may keep API data for up to 30 days to detect abuse and misuse, and then deletes it.</li>
+        </ul>
+        <p>OpenAI may process data on servers in the USA. This relies on the European Commission's standard contractual clauses. More on OpenAI's API data usage: <a href="https://openai.com/enterprise-privacy/" rel="noopener noreferrer">openai.com/enterprise-privacy</a>. OpenAI's privacy policy: <a href="https://openai.com/policies/privacy-policy/" rel="noopener noreferrer">openai.com/policies/privacy-policy</a>.</p>
+
+        <h2>6. Purchases</h2>
+        <p>Calls are bought as one-time in-app purchases (call packs) through <strong>Google Play Billing</strong>. Payment data is handled only by Google; we never see it.</p>
+        <p>Purchases and the balance of remaining calls are managed for us by <strong>RevenueCat, Inc.</strong> (USA). This involves:</p>
+        <ul>
+          <li>a random, anonymous app user ID,</li>
+          <li>the purchase history,</li>
+          <li>the balance of remaining calls.</li>
+        </ul>
+        <p>No name, no email address. Reinstalling the app creates a new anonymous ID, so unused calls can be lost. RevenueCat's privacy notice: <a href="https://www.revenuecat.com/privacy" rel="noopener noreferrer">revenuecat.com/privacy</a>.</p>
+
+        <h2>7. Crash and error reports</h2>
+        <p>To find and fix bugs we use <strong>Sentry</strong> (Functional Software, Inc.). Data is kept in the EU data region in Germany. When the app crashes or hits an error, a report with technical device and app data goes to Sentry, such as the error message, app version, Android version and device model.</p>
+        <p>Reports contain no personal data, no captions and nothing you typed into the form. Sending default personal data is turned off; your IP address is not stored. Sentry's privacy notice: <a href="https://sentry.io/privacy/" rel="noopener noreferrer">sentry.io/privacy</a>.</p>
+
+        <h2>8. What we do not do</h2>
+        <ul>
+          <li>No advertising, no advertising ID.</li>
+          <li>No analytics, no tracking.</li>
+          <li>No account, no login, no social features.</li>
+          <li>No recording of sound or picture, no use of the camera.</li>
+          <li>No sharing of data for marketing.</li>
+        </ul>
+
+        <h2>9. Legal bases</h2>
+        <ul>
+          <li><strong>Contract</strong> (Art. 6(1)(b) GDPR): providing the call and handling purchases.</li>
+          <li><strong>Consent</strong> (Art. 6(1)(a) and Art. 8 GDPR, given by the parent): sending the child's voice to OpenAI.</li>
+          <li><strong>Legitimate interest</strong> (Art. 6(1)(f) GDPR): crash reports and the abuse limit.</li>
+        </ul>
+
+        <h2>10. Retention</h2>
+        <p>Your details stay on your device until you remove the app. Our server function stores no content. OpenAI may keep API data for up to 30 days. Purchase data is processed by RevenueCat for the duration of the business relationship and applicable statutory retention periods.</p>
+
+        <h2>11. Children</h2>
+        <p>The app is designed for a parent to use together with their child (Google Play Families). We do not knowingly collect personal data from children beyond what the parent enters and the child's voice during the call. Both happen under the parent's control and with the parent's consent. Parents can reach us at <a href="mailto:privacy@montevier.com">privacy@montevier.com</a>.</p>
+
+        <h2>12. Your rights</h2>
+        <p>You have the rights of access, rectification, erasure, restriction of processing, portability and objection (Art. 15–21 GDPR). You can withdraw consent at any time, for example by ending a call and not starting another. Withdrawal applies to the future. You can lodge a complaint with a supervisory authority, in Austria the <a href="https://www.dsb.gv.at" rel="noopener noreferrer">Datenschutzbehörde</a>. Write to us at <a href="mailto:privacy@montevier.com">privacy@montevier.com</a>.</p>
+
+        <h2>13. Changes</h2>
+        <p>Material changes are announced here with a new effective date.</p>
+      </section>
+    </article>
+  </main>
+  <footer>© 2026 MONTEVIER<nav aria-label="Fußzeile"><a href="index.html">Support</a><a href="terms.html">Nutzungsbedingungen</a><a href="deletion.html">Daten löschen</a><a href="imprint.html">Impressum</a></nav></footer>
+</body>
+</html>
