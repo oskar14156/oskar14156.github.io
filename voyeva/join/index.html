@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to a trip · Voyeva</title>
+<meta name="description" content="Plan it together in Voyeva: flights, stays, days and shared costs.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Voyeva">
+<meta property="og:title" content="You're invited to a trip">
+<meta property="og:description" content="Plan it together in Voyeva: flights, stays, days and shared costs.">
+<meta property="og:image" content="https://oskar14156.github.io/voyeva/link-preview.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../styles.css">
+<style>
+body { min-height: 100vh; min-height: 100dvh; }
+main { min-height: 100vh; min-height: 100dvh; padding-block: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem; }
+h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; margin: 0; letter-spacing: -.03em; text-wrap: balance; }
+p { max-width: 30rem; margin: 0; color: var(--muted); text-wrap: pretty; }
+img { width: min(30rem, 100%); height: auto; border-radius: 1.35rem; }
+.go { display: inline-block; min-height: 48px; padding: .75rem 1.6rem; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--text); color: var(--bg); }
+.go.second { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: .5rem; }
+#code { font-size: 1.6rem; font-weight: 700; letter-spacing: .12em; color: var(--text); direction: ltr; user-select: all; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<img src="../link-preview.jpg" width="1024" height="500" alt="">
+<h1 id="title">You're invited to a trip</h1>
+<p id="text">Plan it together in Voyeva: flights, stays, days and shared costs. Sign in and you're in.</p>
+<div class="actions" id="actions"><a class="go" id="get" href="https://play.google.com/store/apps/details?id=at.oskarpolster.voyeva">Get Voyeva on Google Play</a><a class="go second" id="open" href="https://oskar14156.github.io/voyeva/" hidden>Open in Voyeva</a><a class="go second" id="web" href="https://montevier.com/voyeva/app/">Open in the browser</a></div>
+<p id="hint" hidden></p><p id="code" hidden></p>
+</main>
+<script>
+(function () {
+  var KIND = "join", OK = /^[A-Z2-9]{6,10}$/;
+  var TEXTS = {"en": ["You're invited to a trip", "Plan it together in Voyeva: flights, stays, days and shared costs. Sign in and you're in.", "Or enter this code in the app:", "Open in the browser", "Get Voyeva on Google Play", "Open in Voyeva"], "de": ["Du bist zu einer Reise eingeladen", "Plant sie gemeinsam in Voyeva: Flüge, Unterkünfte, Tage und geteilte Kosten. Melde dich an und du bist dabei.", "Oder gib diesen Code in der App ein:", "Im Browser öffnen", "Voyeva bei Google Play", "In Voyeva öffnen"], "es": ["Te han invitado a un viaje", "Planificadlo juntos en Voyeva: vuelos, alojamientos, días y gastos compartidos. Inicia sesión y ya formas parte.", "O introduce este código en la app:", "Abrir en el navegador", "Voyeva en Google Play", "Abrir en Voyeva"], "fr": ["Tu es invité à un voyage", "Planifiez-le ensemble dans Voyeva : vols, hébergements, journées et frais partagés. Connecte-toi et c'est parti.", "Ou saisis ce code dans l'app :", "Ouvrir dans le navigateur", "Voyeva sur Google Play", "Ouvrir dans Voyeva"], "it": ["Sei invitato a un viaggio", "Organizzatelo insieme in Voyeva: voli, alloggi, giornate e spese condivise. Accedi e sei dei nostri.", "Oppure inserisci questo codice nell'app:", "Apri nel browser", "Voyeva su Google Play", "Apri in Voyeva"], "pt": ["Você foi convidado para uma viagem", "Planejem juntos no Voyeva: voos, hospedagens, dias e despesas divididas. Entre e pronto.", "Ou digite este código no app:", "Abrir no navegador", "Voyeva no Google Play", "Abrir no Voyeva"], "ru": ["Вас пригласили в поездку", "Планируйте вместе в Voyeva: рейсы, жильё, дни и общие расходы. Войдите, и вы в деле.", "Или введите этот код в приложении:", "Открыть в браузере", "Voyeva в Google Play", "Открыть в Voyeva"], "id": ["Kamu diundang ke sebuah perjalanan", "Rencanakan bersama di Voyeva: penerbangan, penginapan, agenda harian, dan biaya bersama. Masuk dan kamu langsung ikut.", "Atau masukkan kode ini di aplikasi:", "Buka di browser", "Voyeva di Google Play", "Buka di Voyeva"], "ja": ["旅行に招待されています", "Voyevaで一緒に計画しましょう。フライト、宿泊、日程、割り勘まで。ログインすればすぐに参加できます。", "またはアプリでこのコードを入力:", "ブラウザで開く", "Google PlayでVoyevaを入手", "Voyevaで開く"], "zh": ["你收到了一份旅行邀请", "在 Voyeva 里一起规划航班、住宿、行程和共同开销。登录即可加入。", "或在应用中输入此代码：", "在浏览器中打开", "在 Google Play 获取 Voyeva", "在 Voyeva 中打开"], "hi": ["आपको एक यात्रा में आमंत्रित किया गया है", "Voyeva में साथ मिलकर योजना बनाएँ: उड़ानें, ठहरने की जगहें, दिन और साझा खर्च। साइन इन करें और शामिल हो जाएँ।", "या ऐप में यह कोड डालें:", "ब्राउज़र में खोलें", "Google Play पर Voyeva", "Voyeva में खोलें"], "bn": ["আপনি একটি ভ্রমণে আমন্ত্রিত", "Voyeva-তে একসঙ্গে পরিকল্পনা করুন: ফ্লাইট, থাকার জায়গা, দিন আর ভাগাভাগি খরচ। সাইন ইন করলেই আপনি যুক্ত।", "অথবা অ্যাপে এই কোডটি দিন:", "ব্রাউজারে খুলুন", "Google Play-এ Voyeva", "Voyeva-তে খুলুন"], "ar": ["أنت مدعو إلى رحلة", "خططوا لها معًا في Voyeva: الرحلات الجوية والإقامة والأيام والمصاريف المشتركة. سجّل الدخول لتنضم.", "أو أدخل هذا الرمز في التطبيق:", "افتح في المتصفح", "Voyeva على Google Play", "افتح في Voyeva"]};
+  var lang = (navigator.language || 'en').toLowerCase().split('-')[0];
+  if (lang === 'in') lang = 'id';
+  if (!TEXTS[lang]) lang = 'en';
+  var t = TEXTS[lang], n = t.length, $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t[0] + ' · Voyeva';
+  $('title').textContent = t[0]; $('text').textContent = t[1];
+  $('get').textContent = t[n - 2]; $('open').textContent = t[n - 1]; $('web').textContent = t[n - 3];
+  // The app is on Google Play; everyone else is best served by the web app, no install needed.
+  var android = /Android/i.test(navigator.userAgent);
+  if (!android) {
+    $('actions').insertBefore($('web'), $('get'));
+    $('web').className = 'go'; $('get').className = 'go second';
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) $('get').hidden = true;
+  }
+  var id = new URLSearchParams(location.search).get('id') || '';
+  if (KIND !== 'user') id = id.toUpperCase();
+  if (!OK.test(id)) return;
+  $('open').href = 'voyeva://' + KIND + '/' + id; $('open').hidden = !android;
+  $('web').href += "#/join/" + id;
+  if (KIND === 'join') {
+    $('get').href += '&referrer=' + encodeURIComponent('join_' + id);
+    $('hint').textContent = t[2]; $('hint').hidden = false;
+    $('code').textContent = id; $('code').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

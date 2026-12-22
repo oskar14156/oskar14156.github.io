@@ -11,12 +11,28 @@
             "comment": "Opens a shared trip in Voyeva"
           },
           {
+            "/": "/join/*",
+            "comment": "Trip invitation (older links)"
+          },
+          {
             "/": "/user/*",
             "comment": "Opens a user profile in Voyeva"
           },
           {
             "/": "/profile/*",
             "comment": "Opens a user profile in Voyeva"
+          },
+          {
+            "/": "/voyeva/trip/*",
+            "comment": "Shared trip (page with preview)"
+          },
+          {
+            "/": "/voyeva/join/*",
+            "comment": "Trip invitation"
+          },
+          {
+            "/": "/voyeva/user/*",
+            "comment": "Profile"
           }
         ]
       }
